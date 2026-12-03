@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-03a -->
+<!-- omnivore-menu build 2026-12-03c -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -445,7 +445,6 @@ const IMAGES = {
   "food_pasta_basilico": "images/food_pasta_basilico.jpg",
   "food_pickles": "images/food_pickles.jpg",
   "food_la_baicai": "images/food_la_baicai.jpg",
-  "donbei_cups": "images/donbei_cups.jpg",
   "donbei_can": "images/donbei_can.jpg",
   "food_buta_atarime": "images/food_buta_atarime.jpg",
   "food_hirao_shiokara": "images/food_hirao_shiokara.jpg",
@@ -513,6 +512,25 @@ const MENU = [
     ]
   },
   {
+    id: "limited", name: "限定", nameEn: "Limited", icon: "✨", desc: "季節もの・数量限定。無くなり次第終了です。",
+    subs: [
+      {
+        id: "limited-food", name: "フード", nameEn: "Food",
+        items: [
+          { name: "福岡のあの天婦羅処のいかの塩辛", img: "food_hirao_shiokara", unit: "1皿", price: 500, desc: "福岡の人なら誰でも知っている、あの天婦羅処の名物いかの塩辛。天ぷらと同じくらい、これ目当てで列に並ぶ人がいるほど。甘みのあるやわらかなイカに、塩気はやさしく、ごはんにも酒にも合う博多の味。30gを小鉢で。日本酒・焼酎はもちろん、ウイスキーのハイボールにも。" },
+          { name: "<span style='color:red'>【欠品中】</span> 柘榴（半個）", img: "food_zakuro", unit: "1皿", price: 1000, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>半個分</b>。" },
+          { name: "<span style='color:red'>【欠品中】</span> 柘榴（1個）", img: "food_zakuro", unit: "1皿", price: 1800, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>まるごと1個分</b>。シェアにもどうぞ。" }
+        ]
+      },
+      {
+        id: "limited-drink", name: "ドリンク", nameEn: "Drink",
+        items: [
+          { name: "どん兵衛の出汁割り", img: "donbei_can", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。カウンターに並んでいるカップ酒からお好きな1本を選んでいただき、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><b>黒松剣菱を選んだ場合のみ ¥1,500 になります</b>" }
+        ]
+      }
+    ]
+  },
+  {
     id: "food", name: "フード", nameEn: "Food", icon: "🍽️", desc: "おつまみ・フードメニュー",
     items: [
       { name: "妄想スパゲティ・バジリコ", img: "food_pasta_basilico", unit: "1皿", price: 1000, desc: "食べたことないんですけどよく存じている、某有名店のパスタを妄想して作りました。麺には浅草開化楼の製麺師である「不死鳥カラス」さんと、イタリアンレストラン「サローネグループ」の樋口敬洋シェフが共同開発した、まいばすけっとで購入可能な話題の低加水生パスタ（パスタフレスカ）、カラヒグ麺を使用してます。" },
@@ -540,29 +558,6 @@ const MENU = [
       { name: "カンペチャーノタコス", img: "food_tacos_1pc", unit: "1ピース", price: 500, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
       { name: "カンペチャーノタコス", img: "food_tacos_2pc", unit: "2ピース", price: 900, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
       { name: "カンペチャーノタコス", img: "food_tacos_card", unit: "3ピース", price: 1000, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" }
-    ]
-  },
-  {
-    id: "limited", name: "限定", nameEn: "Limited", icon: "✨", desc: "季節もの・数量限定。無くなり次第終了です。",
-    subs: [
-      {
-        id: "limited-food", name: "フード", nameEn: "Food",
-        items: [
-          { name: "福岡のあの天婦羅処のいかの塩辛", img: "food_hirao_shiokara", unit: "1皿", price: 500, desc: "福岡の人なら誰でも知っている、あの天婦羅処の名物いかの塩辛。天ぷらと同じくらい、これ目当てで列に並ぶ人がいるほど。甘みのあるやわらかなイカに、塩気はやさしく、ごはんにも酒にも合う博多の味。30gを小鉢で。日本酒・焼酎はもちろん、ウイスキーのハイボールにも。" },
-          { name: "<span style='color:red'>【欠品中】</span> 柘榴（半個）", img: "food_zakuro", unit: "1皿", price: 1000, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>半個分</b>。" },
-          { name: "<span style='color:red'>【欠品中】</span> 柘榴（1個）", img: "food_zakuro", unit: "1皿", price: 1800, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>まるごと1個分</b>。シェアにもどうぞ。" }
-        ]
-      },
-      {
-        id: "limited-drink", name: "ドリンク", nameEn: "Drink",
-        items: [
-          { name: "どん兵衛の出汁割り（呑）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。黄桜「呑（どん）」を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-          { name: "どん兵衛の出汁割り（まる）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。白鶴「まる」を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-          { name: "どん兵衛の出汁割り（佳撰）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。ワンカップ大関 佳撰を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-          { name: "どん兵衛の出汁割り（上撰）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。ワンカップ大関 上撰を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-          { name: "どん兵衛の出汁割り（剣菱）", img: "donbei_cups", unit: "1杯", price: 1500, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。黒松剣菱を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" }
-        ]
-      }
     ]
   },
   {
@@ -928,11 +923,7 @@ const MENU = [
 var LANG = 'ja';
 var I18N = {
   items: {
-    "どん兵衛の出汁割り（呑）": { n: "Donbei Dashi-wari (Don)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Kizakura \"Don\" meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-    "どん兵衛の出汁割り（まる）": { n: "Donbei Dashi-wari (Maru)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Hakutsuru \"Maru\" meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-    "どん兵衛の出汁割り（佳撰）": { n: "Donbei Dashi-wari (Kasen)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of One Cup Ozeki Kasen meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-    "どん兵衛の出汁割り（上撰）": { n: "Donbei Dashi-wari (Josen)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of One Cup Ozeki Josen meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
-    "どん兵衛の出汁割り（剣菱）": { n: "Donbei Dashi-wari (Kenbishi)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Kuromatsu Kenbishi meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+    "どん兵衛の出汁割り": { n: "Donbei Dashi-wari", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. Pick any cup sake from the counter, and we warm it with a whole can of dashi. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><b>Kuromatsu Kenbishi only: ¥1,500</b>" },
     "柘榴（半個）": { n: "Pomegranate (Half)", d: "Pomegranate in season, cut so it is easy to eat. Pick the ruby-red seeds straight off the plate. The sweet-tart pop goes well with wine and whisky alike. Seasonal and limited, so it is available only while it lasts. <b>Half a fruit.</b>" },
     "柘榴（1個）": { n: "Pomegranate (Whole)", d: "Pomegranate in season, cut so it is easy to eat. Pick the ruby-red seeds straight off the plate. The sweet-tart pop goes well with wine and whisky alike. Seasonal and limited, so it is available only while it lasts. <b>One whole fruit.</b> Good for sharing." },
     "妄想スパゲティ・バジリコ": { n: "Imaginary Spaghetti Basilico", d: "A tribute to a certain famous restaurant's pasta that the owner has never actually eaten, but knows all about. The noodles are Karahigu-men, the much-talked-about low-hydration fresh pasta (pasta fresca) developed jointly by \"Phoenix Karasu\", the noodle master of Asakusa Kaikaro, and chef Takahiro Higuchi of the Salone group, and sold at the My Basket supermarket chain." },
