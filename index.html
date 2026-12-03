@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-11-29b -->
+<!-- omnivore-menu build 2026-12-03a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -445,6 +445,8 @@ const IMAGES = {
   "food_pasta_basilico": "images/food_pasta_basilico.jpg",
   "food_pickles": "images/food_pickles.jpg",
   "food_la_baicai": "images/food_la_baicai.jpg",
+  "donbei_cups": "images/donbei_cups.jpg",
+  "donbei_can": "images/donbei_can.jpg",
   "food_buta_atarime": "images/food_buta_atarime.jpg",
   "food_hirao_shiokara": "images/food_hirao_shiokara.jpg",
   "food_kamo_pastrami": "images/food_kamo_pastrami.jpg",
@@ -512,43 +514,53 @@ const MENU = [
   },
   {
     id: "food", name: "フード", nameEn: "Food", icon: "🍽️", desc: "おつまみ・フードメニュー",
+    items: [
+      { name: "妄想スパゲティ・バジリコ", img: "food_pasta_basilico", unit: "1皿", price: 1000, desc: "食べたことないんですけどよく存じている、某有名店のパスタを妄想して作りました。麺には浅草開化楼の製麺師である「不死鳥カラス」さんと、イタリアンレストラン「サローネグループ」の樋口敬洋シェフが共同開発した、まいばすけっとで購入可能な話題の低加水生パスタ（パスタフレスカ）、カラヒグ麺を使用してます。" },
+      { name: "<span style='color:red'>【欠品中】</span> 自家製 辣白菜（ラーパイツァイ）", img: "food_la_baicai", unit: "1皿", price: 300, desc: "自家製の中華風ピリ辛甘酢漬け。シャキシャキの白菜に花椒の香り、辛さはほんのり。お酒の合間の口直しに。" },
+      { name: "ガーキンスピクルス", img: "food_pickles", unit: "2本", price: 300, desc: "ガーキンス（小さなきゅうり）のピクルスを2本、食べやすく切ってお出しします。酸味はやさしめで、カリッとした歯ごたえ。お酒の合間の口直しに、もう一品ほしいときに。" },
+      { name: "豚あたりめ", img: "food_buta_atarime", unit: "1皿", price: 500, desc: "「あたりめ」といってもイカではなく豚。豚肉を薄く裂いて、スルメのように噛むほど味が出るおつまみに仕立てました。黒胡椒と塩気がきいていて、ビールにもハイボールにも焼酎にも。噛みしめながらゆっくりどうぞ。" },
+      { name: "スモーク合鴨パストラミ", img: "food_kamo_pastrami", unit: "1皿", price: 800, desc: "スモークした合鴨ロースのパストラミを、注文ごとに軽く焼いてお出しします。燻香と黒胡椒の香り、しっとりした赤身の旨み。ウイスキーや赤ワインのお供にどうぞ。" },
+      { name: "スナック＆Mixナッツ（食べ放題）", img: "food_snack", unit: "1人", price: 500, desc: "お一人につき500円チャージさせて頂きますが、食べ放題となっておりますので、たくさん食べて、喉渇かせて、ドリンクをどんどんおかわりしてください。" },
+      { name: "カルパス", img: "food_carpas", unit: "1皿", price: 500, desc: "サラミとカルパスの違いってご存知ですか？お好みでマスタードをおつけ致します。" },
+      { name: "ポップコーン", img: "food_popcorn", unit: "1杯", price: 500, desc: "シアターサイズの出来立てポップコーンです。" },
+      { name: "うずらの卵のピクルス", img: "food_uzura", unit: "1皿", price: 800, desc: "idsumi（いずみ）ピクルスの製品になります。ウイスキーを香り付けに使用し、ウイスキーとの相性は抜群とのこと。" },
+      { name: "えだ豆（バター醬油味）", img: "food_edamame", unit: "1皿", price: 500, desc: "冷凍枝豆じゃつまらないので、バターと醬油とにんにくで炒めました。塩茹でとは別モノの、こってり香ばしいやつです。手も口もベタベタになりますが、そういう食べ物なので気にせずどうぞ。ビールにも、ハイボールにも、日本酒にも合います。" },
+      { name: "チョリソー", img: "food_chorizo", unit: "1皿", price: 800, desc: "日本でおなじみの辛いタイプのメキシコ風チョリソーです。" },
+      { name: "ビーフジャーキー", img: "food_jerky", unit: "1皿", price: 800, desc: "高くても、やっぱりジャーキーはTenguでしょ。ってことで、もしTenguより美味しくてコスパのよいジャーキーをご存知の方は教えてください。" },
+      { name: "マッケンチーズ", img: "food_mac_cheese", unit: "1杯", price: 800, desc: "マッケンチーズ（マカロニ・アンド・チーズ）は、茹でたマカロニを濃厚なチーズソースに絡めた、アメリカを代表するソウルフード（国民食）です。" },
+      { name: "フライドポテト（シューストリング）", img: "food_fries_shoe", unit: "1皿", price: 500, desc: "細長くカットしたフライドポテトです。「靴ひも（Shoestring）」のように細いことから名付けられました。" },
+      { name: "春巻き", img: "food_harumaki", unit: "2本", price: 500, desc: "種類の違う春巻きを2本盛り合わせでお出しします。うち1本は店主の自家製。中身はその日によって変わりますので、気になる方はお気軽にお尋ねください。お好みで、シラチャーソース（タイ発祥のチリソース）をつけて食べるのもオススメです。" },
+      { name: "オニオンリング", img: "food_onion_ring", unit: "1皿", price: 800, desc: "厚めに切った玉ねぎを衣をつけてカラッと。噛むと玉ねぎの甘みがじゅわっと広がります。" },
+      { name: "ミックスオリーヴ", img: "food_olive", unit: "1皿", price: 1000, desc: "グリーン、ブラックなど数種類のオリーヴを盛り合わせでご用意。ワインにもスピリッツにも合う、シンプルなおつまみです。種にご注意ください。" },
+      { name: "餃子", img: "food_gyoza", unit: "1皿", price: 500, desc: "おそらく日本で一番食べられている冷凍餃子。油も水も不要、羽根つきでパリッと焼き上がる完成度の高さは、もはや家庭料理の定番を超えた存在です。<br><b>1〜6個 ¥500 / 7〜12個 ¥800</b><br><b>小ライス +¥200 / ライス +¥300</b>" },
+      { name: "Guilty Pleasure Plate", img: "food_guilty", unit: "1皿", price: 1500, desc: "これこそ背徳感。AIのざっくりした計算で1食1500kcalオーバー。一人で食べたら絶対胸やけしちゃうメニューなので、お二人以上でのご注文をオススメします。" },
+      { name: "揚げたてコーントルティーヤチップス", img: "food_tortilla_chips", unit: "1皿", price: 800, desc: "コーントルティーヤをその場で揚げた、サクサク食感のチップス。店主自家製のサルサソースを添えてお出しします。お酒のお供にぴったりの一皿です。" },
+      { name: "本日のカレー", img: "food_curry", unit: "1皿", price: 800, desc: "店主の作る家庭的な欧風カレーです。使用されているお肉はその都度違いますので、気になる方はお手数ですがご確認ください。" },
+      { name: "チャーシューエッグ丼", img: "food_charsiu", unit: "1杯", price: 800, desc: "インスタントラーメンのトッピング用に作った、店主の自家製焼豚を使ったチャーシューエッグ丼です。" },
+      { name: "カンペチャーノタコス", img: "food_tacos_1pc", unit: "1ピース", price: 500, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
+      { name: "カンペチャーノタコス", img: "food_tacos_2pc", unit: "2ピース", price: 900, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
+      { name: "カンペチャーノタコス", img: "food_tacos_card", unit: "3ピース", price: 1000, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" }
+    ]
+  },
+  {
+    id: "limited", name: "限定", nameEn: "Limited", icon: "✨", desc: "季節もの・数量限定。無くなり次第終了です。",
     subs: [
       {
-        id: "food-regular", name: "定番", nameEn: "Regular",
+        id: "limited-food", name: "フード", nameEn: "Food",
         items: [
-          { name: "妄想スパゲティ・バジリコ", img: "food_pasta_basilico", unit: "1皿", price: 1000, desc: "食べたことないんですけどよく存じている、某有名店のパスタを妄想して作りました。麺には浅草開化楼の製麺師である「不死鳥カラス」さんと、イタリアンレストラン「サローネグループ」の樋口敬洋シェフが共同開発した、まいばすけっとで購入可能な話題の低加水生パスタ（パスタフレスカ）、カラヒグ麺を使用してます。" },
-          { name: "自家製 辣白菜（ラーパイツァイ）", img: "food_la_baicai", unit: "1皿", price: 300, desc: "自家製の中華風ピリ辛甘酢漬け。シャキシャキの白菜に花椒の香り、辛さはほんのり。お酒の合間の口直しに。" },
-          { name: "ガーキンスピクルス", img: "food_pickles", unit: "2本", price: 300, desc: "ガーキンス（小さなきゅうり）のピクルスを2本、食べやすく切ってお出しします。酸味はやさしめで、カリッとした歯ごたえ。お酒の合間の口直しに、もう一品ほしいときに。" },
           { name: "福岡のあの天婦羅処のいかの塩辛", img: "food_hirao_shiokara", unit: "1皿", price: 500, desc: "福岡の人なら誰でも知っている、あの天婦羅処の名物いかの塩辛。天ぷらと同じくらい、これ目当てで列に並ぶ人がいるほど。甘みのあるやわらかなイカに、塩気はやさしく、ごはんにも酒にも合う博多の味。30gを小鉢で。日本酒・焼酎はもちろん、ウイスキーのハイボールにも。" },
-          { name: "豚あたりめ", img: "food_buta_atarime", unit: "1皿", price: 500, desc: "「あたりめ」といってもイカではなく豚。豚肉を薄く裂いて、スルメのように噛むほど味が出るおつまみに仕立てました。黒胡椒と塩気がきいていて、ビールにもハイボールにも焼酎にも。噛みしめながらゆっくりどうぞ。" },
-          { name: "スモーク合鴨パストラミ", img: "food_kamo_pastrami", unit: "1皿", price: 800, desc: "スモークした合鴨ロースのパストラミを、注文ごとに軽く焼いてお出しします。燻香と黒胡椒の香り、しっとりした赤身の旨み。ウイスキーや赤ワインのお供にどうぞ。" },
-          { name: "スナック＆Mixナッツ（食べ放題）", img: "food_snack", unit: "1人", price: 500, desc: "お一人につき500円チャージさせて頂きますが、食べ放題となっておりますので、たくさん食べて、喉渇かせて、ドリンクをどんどんおかわりしてください。" },
-          { name: "カルパス", img: "food_carpas", unit: "1皿", price: 500, desc: "サラミとカルパスの違いってご存知ですか？お好みでマスタードをおつけ致します。" },
-          { name: "ポップコーン", img: "food_popcorn", unit: "1杯", price: 500, desc: "シアターサイズの出来立てポップコーンです。" },
-          { name: "うずらの卵のピクルス", img: "food_uzura", unit: "1皿", price: 800, desc: "idsumi（いずみ）ピクルスの製品になります。ウイスキーを香り付けに使用し、ウイスキーとの相性は抜群とのこと。" },
-          { name: "えだ豆（バター醬油味）", img: "food_edamame", unit: "1皿", price: 500, desc: "冷凍枝豆じゃつまらないので、バターと醬油とにんにくで炒めました。塩茹でとは別モノの、こってり香ばしいやつです。手も口もベタベタになりますが、そういう食べ物なので気にせずどうぞ。ビールにも、ハイボールにも、日本酒にも合います。" },
-          { name: "チョリソー", img: "food_chorizo", unit: "1皿", price: 800, desc: "日本でおなじみの辛いタイプのメキシコ風チョリソーです。" },
-          { name: "ビーフジャーキー", img: "food_jerky", unit: "1皿", price: 800, desc: "高くても、やっぱりジャーキーはTenguでしょ。ってことで、もしTenguより美味しくてコスパのよいジャーキーをご存知の方は教えてください。" },
-          { name: "マッケンチーズ", img: "food_mac_cheese", unit: "1杯", price: 800, desc: "マッケンチーズ（マカロニ・アンド・チーズ）は、茹でたマカロニを濃厚なチーズソースに絡めた、アメリカを代表するソウルフード（国民食）です。" },
-          { name: "フライドポテト（シューストリング）", img: "food_fries_shoe", unit: "1皿", price: 500, desc: "細長くカットしたフライドポテトです。「靴ひも（Shoestring）」のように細いことから名付けられました。" },
-          { name: "春巻き", img: "food_harumaki", unit: "2本", price: 500, desc: "種類の違う春巻きを2本盛り合わせでお出しします。うち1本は店主の自家製。中身はその日によって変わりますので、気になる方はお気軽にお尋ねください。お好みで、シラチャーソース（タイ発祥のチリソース）をつけて食べるのもオススメです。" },
-          { name: "オニオンリング", img: "food_onion_ring", unit: "1皿", price: 800, desc: "厚めに切った玉ねぎを衣をつけてカラッと。噛むと玉ねぎの甘みがじゅわっと広がります。" },
-          { name: "ミックスオリーヴ", img: "food_olive", unit: "1皿", price: 1000, desc: "グリーン、ブラックなど数種類のオリーヴを盛り合わせでご用意。ワインにもスピリッツにも合う、シンプルなおつまみです。種にご注意ください。" },
-          { name: "餃子", img: "food_gyoza", unit: "1皿", price: 500, desc: "おそらく日本で一番食べられている冷凍餃子。油も水も不要、羽根つきでパリッと焼き上がる完成度の高さは、もはや家庭料理の定番を超えた存在です。<br><b>1〜6個 ¥500 / 7〜12個 ¥800</b><br><b>小ライス +¥200 / ライス +¥300</b>" },
-          { name: "Guilty Pleasure Plate", img: "food_guilty", unit: "1皿", price: 1500, desc: "これこそ背徳感。AIのざっくりした計算で1食1500kcalオーバー。一人で食べたら絶対胸やけしちゃうメニューなので、お二人以上でのご注文をオススメします。" },
-          { name: "揚げたてコーントルティーヤチップス", img: "food_tortilla_chips", unit: "1皿", price: 800, desc: "コーントルティーヤをその場で揚げた、サクサク食感のチップス。店主自家製のサルサソースを添えてお出しします。お酒のお供にぴったりの一皿です。" },
-          { name: "本日のカレー", img: "food_curry", unit: "1皿", price: 800, desc: "店主の作る家庭的な欧風カレーです。使用されているお肉はその都度違いますので、気になる方はお手数ですがご確認ください。" },
-          { name: "チャーシューエッグ丼", img: "food_charsiu", unit: "1杯", price: 800, desc: "インスタントラーメンのトッピング用に作った、店主の自家製焼豚を使ったチャーシューエッグ丼です。" },
-          { name: "カンペチャーノタコス", img: "food_tacos_1pc", unit: "1ピース", price: 500, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
-          { name: "カンペチャーノタコス", img: "food_tacos_2pc", unit: "2ピース", price: 900, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" },
-          { name: "カンペチャーノタコス", img: "food_tacos_card", unit: "3ピース", price: 1000, desc: "店主が仕込んだカンペチャーノ（豚肉を数種類と鳥皮を合わせ、スパイスで煮込んだメキシコ風の具）を使用したタコスです。トルティーヤにはコーントルティーヤを使用しております。数量限定のため、売り切れ次第終了です。<br><b>4枚目以降は1枚につき +¥300</b>" }
+          { name: "<span style='color:red'>【欠品中】</span> 柘榴（半個）", img: "food_zakuro", unit: "1皿", price: 1000, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>半個分</b>。" },
+          { name: "<span style='color:red'>【欠品中】</span> 柘榴（1個）", img: "food_zakuro", unit: "1皿", price: 1800, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>まるごと1個分</b>。シェアにもどうぞ。" }
         ]
       },
       {
-        id: "food-limited", name: "限定", nameEn: "Limited",
+        id: "limited-drink", name: "ドリンク", nameEn: "Drink",
         items: [
-          { name: "<span style='color:red'>【欠品中】</span> 柘榴（半個）", img: "food_zakuro", unit: "1皿", price: 1000, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>半個分</b>。" },
-          { name: "<span style='color:red'>【欠品中】</span> 柘榴（1個）", img: "food_zakuro", unit: "1皿", price: 1800, desc: "旬のざくろを、食べやすくカットしてお出しします。ルビー色の粒をそのままつまんでどうぞ。プチッと弾ける甘酸っぱさは、ワインにもウイスキーにもよく合います。季節もの・数量限定につき、なくなり次第終了です。<b>まるごと1個分</b>。シェアにもどうぞ。" }
+          { name: "どん兵衛の出汁割り（呑）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。黄桜「呑（どん）」を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+          { name: "どん兵衛の出汁割り（まる）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。白鶴「まる」を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+          { name: "どん兵衛の出汁割り（佳撰）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。ワンカップ大関 佳撰を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+          { name: "どん兵衛の出汁割り（上撰）", img: "donbei_cups", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。ワンカップ大関 上撰を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+          { name: "どん兵衛の出汁割り（剣菱）", img: "donbei_cups", unit: "1杯", price: 1500, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。黒松剣菱を1本まるごと、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" }
         ]
       }
     ]
@@ -682,7 +694,7 @@ const MENU = [
           { name: "火の神 NEW BORN 3（ショット）", addon: true, img: "hinokami_newborn3", emoji: "🥃", unit: "1ショット", price: 1000, desc: "鹿児島県枕崎市、薩摩酒造・火の神蒸溜所の「HINOKAMI NEW BORN」シリーズ第3弾にして最終章。全国数量限定3,000本。フェノール値（ピートの強さを表す数値）はシリーズ最高となる20PPM。枕崎の鰹節を燻す煙に着想を得た、「スモーキー」と「エレガント」の共存がテーマ。バーボン樽熟成。爽やかな煙に、焼いたマシュマロやチョコレートのような甘さ、南国フルーツの瑞々しさが重なり、夏祭りの残り火のように長い煙の余韻が続きます。<b>こちらは通常の半分の量のテイスティングサイズ</b>です。アルコール50%、200ml。" },
           { name: "余市 10年", addon: true, img: "yoichi_10", unit: "1杯", price: 3000, desc: "ニッカウヰスキー創業の地・北海道余市蒸溜所が手がけるシングルモルト。石炭直火蒸溜による力強くピートの効いた味わいと、10年熟成による深いコクが特徴。海のミネラル感と重厚なスモーキーさが調和した一本。アルコール45%。" },
           { name: "あかし シングルモルト", addon: true, img: "akashi_single", unit: "1杯", price: 1000, desc: "兵庫・江井ヶ嶋酒造（Eigashima Distillery）が手がけるシングルモルトジャパニーズウイスキー。複数の樽で熟成した原酒をヴァッティング。バランスの取れた果実香と、やわらかくスモーキーな余韻が特徴。" },
-          { name: "<span style='color:red'>【欠品中】</span> あかし シェリーカスク", addon: true, img: "akashi_sherry", unit: "1杯", price: 500, desc: "兵庫・江井ヶ嶋酒造のWhite Oakシリーズ。オロロソシェリー樽で熟成したブレンデッドウイスキー。ドライフルーツやチョコレートのような濃厚な甘みと芳醇な香りが特徴。500円で楽しめるコスパ抜群の一本。" },
+          { name: "あかし シェリーカスク", addon: true, img: "akashi_sherry", unit: "1杯", price: 500, desc: "兵庫・江井ヶ嶋酒造のWhite Oakシリーズ。オロロソシェリー樽で熟成したブレンデッドウイスキー。ドライフルーツやチョコレートのような濃厚な甘みと芳醇な香りが特徴。500円で楽しめるコスパ抜群の一本。" },
           { name: "イチローズモルト ホワイトラベル", addon: true, img: "ichiros_white", unit: "1杯", price: 800, desc: "秩父蒸溜所の創業者・肥土伊知郎氏がブレンドしたワールドブレンデッドウイスキー。秩父モルトを軸に世界各国の原酒をヴァッティング。ノンチルフィルタード・ノンカラーで、華やかでバランスの取れた味わい。アルコール46%。" },
         ]
       },
@@ -916,6 +928,11 @@ const MENU = [
 var LANG = 'ja';
 var I18N = {
   items: {
+    "どん兵衛の出汁割り（呑）": { n: "Donbei Dashi-wari (Don)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Kizakura \"Don\" meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+    "どん兵衛の出汁割り（まる）": { n: "Donbei Dashi-wari (Maru)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Hakutsuru \"Maru\" meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+    "どん兵衛の出汁割り（佳撰）": { n: "Donbei Dashi-wari (Kasen)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of One Cup Ozeki Kasen meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+    "どん兵衛の出汁割り（上撰）": { n: "Donbei Dashi-wari (Josen)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of One Cup Ozeki Josen meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
+    "どん兵衛の出汁割り（剣菱）": { n: "Donbei Dashi-wari (Kenbishi)", d: "<b>Limited quantity.</b> Sake cut with dashi, using Nissin's brand-new \"Drinkable Donbei\" (bonito and kombu double dashi) just released at 7-Eleven. A whole cup of Kuromatsu Kenbishi meets a whole can of dashi, served warm. Dashi umami and hot sake in one glass, for this winter only. Gone when it's gone.<br><img src='images/donbei_can.jpg' alt='' style='width:100%;border-radius:10px;margin-top:10px;'>" },
     "柘榴（半個）": { n: "Pomegranate (Half)", d: "Pomegranate in season, cut so it is easy to eat. Pick the ruby-red seeds straight off the plate. The sweet-tart pop goes well with wine and whisky alike. Seasonal and limited, so it is available only while it lasts. <b>Half a fruit.</b>" },
     "柘榴（1個）": { n: "Pomegranate (Whole)", d: "Pomegranate in season, cut so it is easy to eat. Pick the ruby-red seeds straight off the plate. The sweet-tart pop goes well with wine and whisky alike. Seasonal and limited, so it is available only while it lasts. <b>One whole fruit.</b> Good for sharing." },
     "妄想スパゲティ・バジリコ": { n: "Imaginary Spaghetti Basilico", d: "A tribute to a certain famous restaurant's pasta that the owner has never actually eaten, but knows all about. The noodles are Karahigu-men, the much-talked-about low-hydration fresh pasta (pasta fresca) developed jointly by \"Phoenix Karasu\", the noodle master of Asakusa Kaikaro, and chef Takahiro Higuchi of the Salone group, and sold at the My Basket supermarket chain." },
@@ -1121,7 +1138,7 @@ var I18N = {
     "Hennessy X.O × Zhang Enli Year of the Tiger": { d: "A Year of the Tiger limited edition XO created with the Chinese contemporary artist Zhang Enli. The crimson bottle is a striking object in its own right. Over a hundred intricately aged eaux-de-vie blended into the pinnacle of Hennessy X.O." },
   },
   units: {"1杯": "1 glass", "1ショット": "1 shot", "1本（360ml）": "1 bottle (360ml)", "1本": "1 bottle", "1袋": "1 pack", "1皿": "1 plate", "1缶": "1 can", "1人": "1 person", "2本": "2 pcs", "1膳": "1 bowl", "1玉": "1 portion", "1ピース": "1 piece", "2ピース": "2 pieces", "3ピース": "3 pieces", "1種": "1 kind", "2枚": "2 slices", "1本（300ml）": "1 bottle (300ml)", "1合": "1 go (180ml)", "1カラフェ": "1 carafe"},
-  genreDesc: {"food": "Snacks and small plates", "ramen": "The owner's pick of instant noodles. Customize with toppings.", "beer": "Domestic and imported bottled beer", "wine": "A curated wine selection", "whisky": "A curated whisky collection", "spirits": "A curated spirits collection", "shochu": "A curated shochu collection", "nihonshu": "A curated sake collection", "liqueur": "A selection of fine liqueurs", "others": "Other drinks", "softdrink": "Non-alcoholic drinks", "sparkling": "Available by the glass or bottle"},
+  genreDesc: {"food": "Snacks and small plates", "limited": "Seasonal and limited-quantity items. Gone when they're gone.", "ramen": "The owner's pick of instant noodles. Customize with toppings.", "beer": "Domestic and imported bottled beer", "wine": "A curated wine selection", "whisky": "A curated whisky collection", "spirits": "A curated spirits collection", "shochu": "A curated shochu collection", "nihonshu": "A curated sake collection", "liqueur": "A selection of fine liqueurs", "others": "Other drinks", "softdrink": "Non-alcoholic drinks", "sparkling": "Available by the glass or bottle"},
   ui: {
     tax: '(incl. tax)',
     soldout: '[SOLD OUT]',
