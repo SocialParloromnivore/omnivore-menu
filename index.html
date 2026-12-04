@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-04a -->
+<!-- omnivore-menu build 2026-12-04b -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -27,11 +27,11 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
 /* SIDEBAR */
 #sidebar { background:var(--pink); display:flex; flex-direction:column; overflow:hidden; position:relative; }
 #sidebar::before { content:''; position:absolute; top:-60px; left:-60px; width:260px; height:260px; border:2px solid rgba(255,255,255,0.2); border-radius:50%; pointer-events:none; }
-#lang-toggle { position:absolute; top:32px; right:20px; z-index:3; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.5); color:#fff; font-family:inherit; font-size:12px; font-weight:600; letter-spacing:0.08em; padding:6px 13px; border-radius:999px; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent; }
+#lang-toggle { position:absolute; top:20px; right:20px; z-index:3; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.5); color:#fff; font-family:inherit; font-size:12px; font-weight:600; letter-spacing:0.08em; padding:6px 13px; border-radius:999px; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent; }
 #lang-toggle:active { background:rgba(255,255,255,0.32); }
-#about-link { position:absolute; top:32px; right:72px; z-index:3; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.5); color:#fff; text-decoration:none; font-family:inherit; font-size:11px; font-weight:500; letter-spacing:0.06em; padding:6px 11px; border-radius:999px; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+#about-link { position:absolute; top:20px; right:72px; z-index:3; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.5); color:#fff; text-decoration:none; font-family:inherit; font-size:11px; font-weight:500; letter-spacing:0.06em; padding:6px 11px; border-radius:999px; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
 #about-link:active { background:rgba(255,255,255,0.32); }
-#logo { padding:36px 28px 28px; border-bottom:1px solid rgba(255,255,255,0.2); position:relative; z-index:1; }
+#logo { padding:68px 28px 24px; border-bottom:1px solid rgba(255,255,255,0.2); position:relative; z-index:1; }
 #logo .brand { font-size:22px; font-weight:400; color:#fff; line-height:1.2; letter-spacing:-0.01em; }
 #logo .brand span { font-weight:300; font-style:italic; }
 #kanpai-msg { margin-top:12px; color:#fff; font-size:12px; font-weight:500; line-height:1.7; letter-spacing:0.02em; }
@@ -210,6 +210,8 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   #sidebar { width: 100%; height: auto; flex-direction: column; flex-shrink: 0; }
   #lang-toggle { top: 16px; right: 18px; font-size: 12px; padding: 5px 12px; }
+  #about-link { top: 32px; }
+  #logo { padding: 36px 28px 28px; }
   #kanpai-msg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; text-align:center; font-size:clamp(14px,1.6vw,18px); font-weight:600; line-height:1.7; white-space:nowrap; }
   #genre-label { display: none; }
   #genre-list {
