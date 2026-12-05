@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-05a -->
+<!-- omnivore-menu build 2026-12-05b -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -357,6 +357,7 @@ const IMAGES = {
   "heartland": "images/heartland.jpg",
   "prucia": "images/prucia.jpg",
   "hoegaarden": "images/hoegaarden.jpg",
+  "sangria_red": "images/sangria_red.jpg",
   "sangria_white": "images/sangria_white.jpg",
   "chateau_jun_red": "images/chateau_jun_red.jpg",
   "beaujolais_rose_2026": "images/beaujolais_rose_2026.jpg",
@@ -652,7 +653,7 @@ const MENU = [
       {
         id: "wine-glass", name: "グラス", nameEn: "Glass",
         items: [
-          { name: "赤サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", unit: "1杯", price: 1000, desc: "赤ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りが赤ワインに溶け込んで、まろやかで飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
+          { name: "赤サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", img: "sangria_red", unit: "1杯", price: 1000, desc: "赤ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りが赤ワインに溶け込んで、まろやかで飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "<span style='color:red'>【欠品中】</span> 白サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", img: "sangria_white", unit: "1杯", price: 1000, desc: "白ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りがワインに溶け込んで、すっきり飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "H.バラック ド ラ ペリエール ボジョレー ヌーヴォー ロゼ", img: "beaujolais_rose_2026", unit: "1杯", price: 800, desc: "<b>期間限定</b>。ボジョレーの名門、H.バラック・ド・ラ・ペリエールが造る2026年の新酒ロゼ「LE ROSÉ Par Brac」。ガメイ種の赤い果実の香りがそのまま弾ける、フレッシュで軽やかな一杯。今年の収穫をまず一杯で。無くなり次第終了です。" },
           { name: "がぶ飲みシャトージュン・赤", img: "chateau_jun_red", price: 1000, desc: "山梨県産ぶどう100%使用。スクリューキャップで開けやすく、低アルコールで飲み疲れないドライな辛口。まさにがぶ飲みできる赤ワイン。" },
