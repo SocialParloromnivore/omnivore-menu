@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-04b -->
+<!-- omnivore-menu build 2026-12-05a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -652,6 +652,7 @@ const MENU = [
       {
         id: "wine-glass", name: "グラス", nameEn: "Glass",
         items: [
+          { name: "赤サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", unit: "1杯", price: 1000, desc: "赤ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りが赤ワインに溶け込んで、まろやかで飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "<span style='color:red'>【欠品中】</span> 白サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", img: "sangria_white", unit: "1杯", price: 1000, desc: "白ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りがワインに溶け込んで、すっきり飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "H.バラック ド ラ ペリエール ボジョレー ヌーヴォー ロゼ", img: "beaujolais_rose_2026", unit: "1杯", price: 800, desc: "<b>期間限定</b>。ボジョレーの名門、H.バラック・ド・ラ・ペリエールが造る2026年の新酒ロゼ「LE ROSÉ Par Brac」。ガメイ種の赤い果実の香りがそのまま弾ける、フレッシュで軽やかな一杯。今年の収穫をまず一杯で。無くなり次第終了です。" },
           { name: "がぶ飲みシャトージュン・赤", img: "chateau_jun_red", price: 1000, desc: "山梨県産ぶどう100%使用。スクリューキャップで開けやすく、低アルコールで飲み疲れないドライな辛口。まさにがぶ飲みできる赤ワイン。" },
@@ -986,6 +987,7 @@ var I18N = {
     "コドルニウ キュヴェ クラシコ セック オーガニック グラス": { n: "Codorníu Cuvée Clásico Sec Organic (Glass)", d: "Cava from Codorníu, Spain's oldest winery, founded in 1551, made with organically grown grapes. Second fermentation in the bottle, as in Champagne, gives fine bubbles and notes of green apple and citrus. \"Sec\" means off-dry: soft, gentle and very easy to drink." },
     "コドルニウ キュヴェ クラシコ セック オーガニック ハーフボトル": { n: "Codorníu Cuvée Clásico Sec Organic (Half Bottle)", d: "A half bottle of the organic cava from Codorníu, Spain's oldest winery, founded in 1551. Fine bottle-fermented bubbles with green apple and citrus. \"Sec\" means off-dry: soft and gentle. Just the right size for two." },
     "QUARTET ハーフボトル": { n: "QUARTET (Half Bottle)", d: "From Anderson Valley, California, made by Roederer Estate. Creamy bubbles and generous fruit." },
+    "赤サングリア": { n: "Red Sangria", d: "House-made sangria: red wine steeped with orange and other fruit. The sweetness and aroma of the fruit melt into the wine for a smooth, easy glass. Served well chilled. Made in small batches, so it is available only while it lasts." },
     "白サングリア": { n: "White Sangria", d: "House-made sangria: white wine steeped with orange and other fruit. The sweetness and aroma of the fruit melt into the wine, and it goes down very easily. Served well chilled. Made in small batches, so it is available only while it lasts." },
     "H.バラック ド ラ ペリエール ボジョレー ヌーヴォー ロゼ": { n: "H. Brac de la Perrière Beaujolais Nouveau Rosé", d: "<b>Limited time.</b> LE ROSÉ Par Brac, the 2026 new-vintage rosé from H. Brac de la Perrière, a leading Beaujolais house. Fresh and light, bursting with the red-berry aromas of Gamay. A first taste of this year's harvest. Gone when it's gone." },
     "がぶ飲みシャトージュン・赤": { n: "Chateau Jun Red", d: "100% Yamanashi-grown grapes. Screw cap, low alcohol, dry and easy — a red you really can drink by the glassful." },
