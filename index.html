@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-06c -->
+<!-- omnivore-menu build 2026-12-07a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -34,6 +34,13 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
 #logo { padding:68px 28px 24px; border-bottom:1px solid rgba(255,255,255,0.2); position:relative; z-index:1; }
 #logo .brand { font-size:22px; font-weight:400; color:#fff; line-height:1.2; letter-spacing:-0.01em; }
 #logo .brand span { font-weight:300; font-style:italic; }
+#kanpai-msg .rv { display:flex; align-items:center; gap:12px; }
+#kanpai-msg .rv img { width:64px; height:64px; background:#fff; padding:4px; border-radius:8px; flex-shrink:0; }
+#kanpai-msg .rv-text { text-align:left; font-weight:600; line-height:1.5; }
+#kanpai-msg .rv-text small { display:block; font-weight:400; font-size:0.82em; opacity:0.85; }
+#kanpai-msg .rv-link { display:none; margin-top:6px; color:var(--pink); background:#fff; border-radius:999px; padding:4px 12px; font-size:11px; font-weight:600; text-decoration:none; }
+#kanpai-msg .kp { margin-top:10px; }
+#kanpai-msg .rv-text br { display:none; }
 #kanpai-msg { margin-top:12px; color:#fff; font-size:12px; font-weight:500; line-height:1.7; letter-spacing:0.02em; }
 #logo .sub { margin-top:6px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
 #genre-label { padding:20px 28px 10px; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(255,255,255,0.45); }
@@ -116,6 +123,11 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #about-link { top: 13px; right: 62px; font-size: 10px; padding: 5px 9px; }
   #logo .brand { font-size: 17px; }
   #kanpai-msg { margin-top:8px; font-size:11px; line-height:1.6; }
+  #kanpai-msg .rv img { display:none; }
+  #kanpai-msg .rv { display:block; }
+  #kanpai-msg .rv-text small { display:none; }
+  #kanpai-msg .rv-link { display:table; }
+  #kanpai-msg .kp { margin-top:6px; }
   #logo .sub { font-size: 10px; }
   #genre-label { display: none; }
   #genre-list {
@@ -212,7 +224,13 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #lang-toggle { top: 16px; right: 18px; font-size: 12px; padding: 5px 12px; }
   #about-link { top: 32px; }
   #logo { padding: 36px 28px 28px; }
-  #kanpai-msg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; text-align:center; font-size:clamp(14px,1.6vw,18px); font-weight:600; line-height:1.7; white-space:nowrap; }
+  #kanpai-msg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; text-align:center; font-size:clamp(12px,1.3vw,15px); font-weight:600; line-height:1.6; white-space:nowrap; display:flex; flex-direction:column; align-items:center; }
+  #kanpai-msg .rv { display:flex; }
+  #kanpai-msg .rv img { display:block; width:72px; height:72px; }
+  #kanpai-msg .rv-text small { display:block; }
+  #kanpai-msg .rv-link { display:none; }
+  #kanpai-msg .rv-text br { display:inline; }
+  #kanpai-msg .kp { margin-top:8px; font-size:0.92em; font-weight:500; }
   #genre-label { display: none; }
   #genre-list {
     display: flex; flex-direction: row;
@@ -443,6 +461,7 @@ const IMAGES = {
   "qr_insta": "images/qr_insta.jpg",
   "qr_line": "images/qr_line.jpg",
   "qr_code": "images/qr_code.png",
+  "qr_review": "images/qr_review.png",
   "togouchi": "images/togouchi.jpg",
   "corona": "images/corona.jpg",
   "kirishima8": "images/kirishima8.jpg",
@@ -1182,9 +1201,13 @@ function omPrice(item) {
   if (item.addon) { var aj = item.addonJa ? item.addonJa : '割り物 +100（税込）'; var ae = item.addonEn ? item.addonEn : 'Mixer +¥100 (incl. tax)'; s = s + '<span class="addon">' + (LANG === 'ja' ? aj : ae) + '</span>'; }
   return s;
 }
+const REVIEW_URL = 'https://g.page/r/CW3z-mFdtukyEAE/review';
 function renderKanpai() {
   var k = document.getElementById('kanpai-msg');
-  if (k) k.innerHTML = (LANG === 'ja') ? '一緒に乾杯できる準備もできておりますので、<br>お気軽にお声がけください。' : I18N.ui.welcome3;
+  if (!k) return;
+  var ja = (LANG === 'ja');
+  var rv = (REVIEW_URL && IMAGES['qr_review']) ? '<div class="rv"><img src="' + IMAGES['qr_review'] + '" alt="Google review QR"><div class="rv-text">' + (ja ? 'よろしければ、Googleマップに<br>クチコミをお願いします。<small>QRコードを携帯で読み取ってください</small>' : 'Enjoying your visit?<br>We would love a Google review.<small>Scan the QR code with your phone</small>') + '<a class="rv-link" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + (ja ? '★ Googleでクチコミを書く' : '★ Write a Google review') + '</a></div></div>' : '';
+  k.innerHTML = rv + '<div class="kp">' + (ja ? 'また一緒に乾杯できる準備もできておりますので、お気軽にお声がけください。' : 'The owner is always thirsty. A drink sent his way is never turned down.') + '</div>';
 }
 
 function toggleLang() {
