@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-07d -->
+<!-- omnivore-menu build 2026-12-07e -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -488,7 +488,6 @@ const IMAGES = {
   "ramen_sb_kenchin_udon": "images/ramen_sb_kenchin_udon.jpg",
   "ramen_maruchan_tempura_soba": "images/ramen_maruchan_tempura_soba.jpg",
   "ramen_sb_curry_udon": "images/ramen_sb_curry_udon.jpg",
-  "ramen_sb_chige_udon": "images/ramen_sb_chige_udon.jpg",
   "ramen_sapporo_miso": "images/ramen_sapporo_miso.jpg",
   "ramen_sapporo_shio": "images/ramen_sapporo_shio.jpg",
   "ramen_marutai_bo": "images/ramen_marutai_bo.jpg",
@@ -594,7 +593,6 @@ const MENU = [
           { name: "マルちゃん 天ぷらそば", img: "ramen_maruchan_tempura_soba", unit: "1袋", price: 500, desc: "東洋水産「マルちゃん」のロングセラー袋そば。なめらかなノンフライ麺に、かつおだしの効いた醤油つゆ。小えび入りの天ぷら（揚げ玉）が付いていて、つゆに溶け出すコクが昔ながらの立ち食いそばを思わせます。<b>1袋限り</b>。" },
           { name: "S&B けんちんうどん", img: "ramen_sb_kenchin_udon", unit: "1袋", price: 500, desc: "S&Bの袋うどん。「ふるさとの味と香りが自慢です」のパッケージどおり、野菜の旨みが溶けた醤油味のけんちん汁に、もちっとしたうどん。別添スープ付き。ほっとする懐かしい味です。" },
           { name: "S&B カレーうどん", img: "ramen_sb_curry_udon", unit: "1袋", price: 500, desc: "S&Bの袋うどん。「老舗の味と香りが自慢です」のとおり、和風だしの効いたカレースープがうどんにとろりと絡みます。別添スープ付き。飲んだあとの締めにもちょうどいい一杯。" },
-          { name: "S&B 韓国風旨辛チゲうどん", img: "ramen_sb_chige_udon", unit: "1袋", price: 500, desc: "S&Bの袋うどん。牛とあさりのダブルだしに唐辛子の旨辛さを効かせた、韓国風チゲ味のスープ。別添スープ付き。トッピングのたまごを落とすと写真どおりの一杯になります。" },
           { name: "サッポロ一番 みそラーメン", img: "ramen_sapporo_miso", unit: "1袋", price: 500, desc: "1968年発売、日本のインスタントラーメン史に残るロングセラー。七味唐辛子スパイス付きの本格みそスープに、もちもちとした太麺が絡む定番の一杯。" },
           { name: "サッポロ一番 塩らーめん", img: "ramen_sapporo_shio", unit: "1袋", price: 500, desc: "サンヨー食品のロングセラー、みそと並ぶ看板の塩。チキンとポークのだしに野菜の旨みを合わせた澄んだスープで、添付の「切り胡麻」を振るのが正解。ゆで時間3分。野菜やバターのトッピングとの相性が抜群です。" },
           { name: "マルタイ 棒ラーメン", img: "ramen_marutai_bo", unit: "1袋", price: 500, desc: "福岡・マルタイの元祖「棒ラーメン」。袋には2人前の細いストレート麺が入っていますが、1人前ずつお出しします。ノンフライのストレート麺を煮込み3分、生麺のような歯ごたえに、あっさりしょうゆ味のスープ。九州のソウルフード。" },
@@ -975,7 +973,6 @@ var I18N = {
     "マルちゃん 天ぷらそば": { n: "Maruchan Tempura Soba", d: "Toyo Suisan's long-selling bagged soba. Smooth non-fried buckwheat noodles in a soy broth rich with bonito dashi, topped with crispy tempura bits studded with tiny shrimp that melt into the soup — the taste of an old-school standing soba bar. <b>Only one bag left.</b>" },
     "S&B けんちんうどん": { n: "S&B Kenchin Udon", d: "Bagged udon from S&B. A soy-based kenchin broth full of vegetable umami, with chewy udon. Soup sachet included. Comforting, old-fashioned flavour." },
     "S&B カレーうどん": { n: "S&B Curry Udon", d: "Bagged udon from S&B. A dashi-forward Japanese curry soup that clings to the noodles. Soup sachet included. Just right as the last bowl of the night." },
-    "S&B 韓国風旨辛チゲうどん": { n: "S&B Korean-style Spicy Jjigae Udon", d: "Bagged udon from S&B. A double stock of beef and clam with a savoury chili kick, Korean jjigae style. Soup sachet included. Drop in an egg topping and it looks just like the picture." },
     "サッポロ一番 みそラーメン": { n: "Sapporo Ichiban Miso Ramen", d: "Released in 1968 and a landmark in Japan's instant noodle history. A proper miso broth with a sachet of shichimi spice, clinging to thick, chewy noodles." },
     "サッポロ一番 塩らーめん": { n: "Sapporo Ichiban Shio Ramen", d: "Sanyo Foods' long-seller, the salt-broth sibling of the miso. A clear chicken-and-pork broth with vegetable sweetness. Shake on the sesame sachet, that is the right move. Three-minute boil. Excellent with vegetable or butter toppings." },
     "マルタイ 棒ラーメン": { n: "Marutai Bo Ramen", d: "The original \"stick ramen\" from Marutai in Fukuoka. The pack holds two portions of thin straight noodles; we serve one. Non-fried straight noodles, three minutes in the pot, with a bite close to fresh noodles and a light soy broth. Kyushu soul food." },
