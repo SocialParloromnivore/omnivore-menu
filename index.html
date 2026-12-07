@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-07b -->
+<!-- omnivore-menu build 2026-12-07c -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -34,7 +34,8 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
 #logo { padding:68px 28px 24px; border-bottom:1px solid rgba(255,255,255,0.2); position:relative; z-index:1; }
 #logo .brand { font-size:22px; font-weight:400; color:#fff; line-height:1.2; letter-spacing:-0.01em; }
 #logo .brand span { font-weight:300; font-style:italic; }
-#kanpai-msg .rv { display:flex; align-items:center; gap:18px; }
+#kanpai-msg .rv { display:flex; align-items:center; }
+#kanpai-msg .rv img { margin-right:18px; }
 #kanpai-msg .rv img { width:64px; height:64px; background:#fff; padding:4px; border-radius:8px; flex-shrink:0; }
 #kanpai-msg .rv-text { text-align:left; font-weight:600; line-height:1.5; }
 #kanpai-msg .rv-text small { display:block; font-weight:400; font-size:0.82em; opacity:0.85; }
@@ -47,10 +48,10 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
 #genre-list { flex:1; overflow-y:auto; padding:0 14px 24px; scrollbar-width:none; touch-action:pan-y; overscroll-behavior:contain; }
 #genre-list::-webkit-scrollbar { display:none; }
 
-.genre-btn { display:flex; align-items:center; gap:10px; width:100%; padding:11px 14px; background:none; border:none; border-radius:8px; cursor:pointer; text-align:left; color:rgba(255,255,255,0.65); font-family:'DM Sans','Noto Sans JP',sans-serif; font-weight:300; font-size:13.5px; letter-spacing:0.02em; transition:all 0.18s; }
+.genre-btn { display:flex; align-items:center; width:100%; padding:11px 14px; background:none; border:none; border-radius:8px; cursor:pointer; text-align:left; color:rgba(255,255,255,0.65); font-family:'DM Sans','Noto Sans JP',sans-serif; font-weight:300; font-size:13.5px; letter-spacing:0.02em; transition:all 0.18s; }
 .genre-btn:hover { color:#fff; background:rgba(255,255,255,0.1); }
 .genre-btn.active { color:var(--pink); background:#fff; font-weight:500; }
-.genre-icon { font-size:16px; flex-shrink:0; }
+.genre-icon { font-size:16px; flex-shrink:0; margin-right:10px; }
 .genre-count { margin-left:auto; font-size:11px; opacity:0.5; }
 .genre-btn.active .genre-count { opacity:0.4; }
 
@@ -225,7 +226,8 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #about-link { top: 32px; }
   #logo { padding: 36px 28px 28px; }
   #kanpai-msg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; text-align:center; font-size:clamp(12px,1.3vw,15px); font-weight:600; line-height:1.6; white-space:nowrap; display:flex; flex-direction:column; align-items:center; }
-  #kanpai-msg .rv { display:flex; gap:26px; }
+  #kanpai-msg .rv { display:flex; }
+  #kanpai-msg .rv img { margin-right:28px; }
   #kanpai-msg .rv img { display:block; width:72px; height:72px; }
   #kanpai-msg .rv-text small { display:block; }
   #kanpai-msg .rv-link { display:none; }
