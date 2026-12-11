@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-08a -->
+<!-- omnivore-menu build 2026-12-11a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -397,6 +397,7 @@ const IMAGES = {
   "akkeshi": "images/akkeshi.jpg",
   "akashi_sherry": "images/akashi_sherry.jpg",
   "nakano_akashiso": "images/nakano_akashiso.jpg",
+  "hoshisha_umeshu": "images/hoshisha_umeshu.jpg",
   "kenbishi_cup": "images/kenbishi_cup.jpg",
   "glenmorangie_12": "images/glenmorangie_12.jpg",
   "talisker_10": "images/talisker_10.jpg",
@@ -898,7 +899,7 @@ const MENU = [
       { name: "Bar BenFiddich Green Negroni", addon: true, img: "green_negroni", price: 1000, desc: "新宿・Bar BenFiddichのシグネチャーネグローニ。レモンマートル、ローズマリー、ミント、ニガヨモギなど豊富なハーブを使用。Batch No.1。" },
       { name: "SCARLET Menta Amaro", addon: true, img: "scarlet", price: 1000, desc: "伊勢屋酒造（相模湖）製造。ミントとアマーロが融合した国産クラフトリキュール。甘さと苦みが絶妙に絡み合う。" },
       { name: "Strawberry Wonder", addon: true, img: "strawberry", price: 1000, desc: "CRAFT WONDERのストロベリーリキュール。完熟いちごの凝縮した甘みと香り、アルコール度数18%で飲みやすい。" },
-      { name: "中野BC 赤紫蘇の梅酒", addon: true, img: "nakano_akashiso", unit: "1杯", price: 500, desc: "赤しそと紀州和歌山県産の「南高梅」の組み合わせが、赤しそのすっきりとした風味と独特の鮮やかな色をつけることで、独自のルビー色と爽快感をもたらしたさっぱり梅酒。安心感があるのに新しい、少しだけ気分を変えたい日常にぴったり。30年以上ロングセラーの赤い梅酒。" },
+      { name: "本坊 星舎蔵 上等梅酒", addon: true, img: "hoshisha_umeshu", unit: "1杯", price: 500, desc: "鹿児島・本坊酒造の「上等梅酒」。じっくり漬け込んだ梅の、まろやかで深みのある甘みと香りが楽しめる一本。ロックでも、ソーダ割りでもどうぞ。" },
       { name: "PRUCIA", addon: true, img: "prucia", price: 500, desc: "サントリーのフランス産プラムリキュール。1853年創業・コニャック地方のルイ・ロワイエ社製造。プラムのスピリッツをブランデー樽で熟成した芳醇な味わい。IWSC2010 Best in Class受賞。アルコール15度。" },
       { name: "菊正宗 ぽん酒", addon: true, img: "ponzake", unit: "1杯", price: 500, desc: "日本酒×ぽん酢のさわやかな味と香り。菊正宗とミツカンぽん酢がコラボした個性派リキュール。アルコール8%。" },
       { name: "Bar ヨー子 りんご", addon: true, img: "yoko_ringo", unit: "1杯", price: 1000, desc: "山形・楯の川酒造のリキュール「Bar ヨー子」シリーズ。純米大吟醸「楯野川」に厳選したりんご果汁を合わせ、蜜入りりんごをそのまま搾ったようなみずみずしい甘酸っぱさに仕上げた一本。後口にはほろ苦いドライさも。アルコール8%。" },
@@ -1096,7 +1097,7 @@ var I18N = {
     "下関名産 とらふぐ骨酒": { n: "Shimonoseki Torafugu Kotsuzake", d: "Bones of Shimonoseki's famous tiger pufferfish, grilled and steeped to release their flavour into the sake. The refined dashi of torafugu and the character of the sake meet in a way you can really only find in Shimonoseki. The base sake is <b>dry</b>. Served in a cup, so it is easy to enjoy." },
     "おやじ極楽 純吟カップ": { n: "Oyaji Gokuraku Junginjo Cup", d: "A junmai ginjo cup from Chiyomusubi Shuzo in Sakaiminato, Tottori. In the hometown of Shigeru Mizuki, the label naturally features Medama-oyaji — and true to the name \"Oyaji Gokuraku\" (father's paradise), he is soaking in his teacup bath. Refined junmai ginjo aromatics and a soft umami. <b>Slightly dry</b>, with a clean finish." },
     "有磯 曙 本醸造カップ": { n: "Ariiso Akebono Honjozo Cup", d: "A honjozo from Takazawa Brewery in Himi, Toyama, with a wonderfully humorous label of people enjoying a feast. A local sake built to sit alongside the seafood of Toyama Bay: crisp and <b>dry</b>, and it fills out beautifully when warmed." },
-    "中野BC 赤紫蘇の梅酒": { n: "Nakano BC Red Shiso Umeshu", d: "Red shiso paired with Nanko plums from Wakayama, giving this umeshu both its clean shiso character and its distinctive ruby colour. Refreshing, familiar and yet new — a good bottle for a day when you want a small change of pace. A red umeshu that has been a long-seller for over 30 years." },
+    "本坊 星舎蔵 上等梅酒": { n: "Hombo Hoshisha-gura Jotō Umeshu", d: "A premium umeshu from Hombo Shuzo in Kagoshima. Plums steeped slowly for a mellow, deep sweetness and aroma. On the rocks or with soda." },
     "菊正宗 ぽん酒": { n: "Kikumasamune Ponzake", d: "Sake meets ponzu, bright in both flavour and aroma. A distinctive liqueur from a collaboration between Kikumasamune and Mizkan ponzu. 8% ABV." },
     "Bar ヨー子 りんご": { n: "Bar Yoko Apple", d: "From the \"Bar Yoko\" liqueur series by Tatenokawa Shuzo in Yamagata. Their junmai daiginjo Tatenokawa is blended with carefully selected apple juice, giving the juicy sweet-tartness of a honey-cored apple pressed whole, with a faintly bitter dryness on the finish. 8% ABV." },
     "ドロ沼ヨー子": { n: "Doronuma Yoko", d: "A rich doburoku-style liqueur from Tatenokawa Shuzo. The creamiest and most full-bodied of the Yoko series." },
