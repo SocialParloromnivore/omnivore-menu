@@ -10,6 +10,7 @@
 <meta property="og:title" content="About | Social Parlor omnivore — Kachidoki, Tokyo">
 <meta property="og:description" content="A tiny 8-seat counter bar, one minute from Kachidoki Station. No cover charge, drinks from ¥500, full English menu.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://socialparloromnivore.github.io/omnivore-menu/images/omnivore_info_card.png">
 <meta property="og:url" content="https://socialparloromnivore.github.io/omnivore-menu/about.html">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -17,7 +18,11 @@
   "@context": "https://schema.org",
   "@type": "BarOrPub",
   "name": "Social Parlor omnivore",
-  "alternateName": "omnivore",
+  "alternateName": [
+    "omnivore",
+    "ソーシャルパーラー オムニボア",
+    "オムニボア"
+  ],
   "description": "A tiny 8-seat counter bar one minute from Kachidoki Station, Tokyo. No cover charge, one order per person. Drinks from ¥500. 130+ drinks including Japanese whisky, shochu, sake and craft gin, Japanese ramen and simple snacks. Full English menu; the owner speaks English.",
   "url": "https://socialparloromnivore.github.io/omnivore-menu/about.html",
   "menu": "https://socialparloromnivore.github.io/omnivore-menu/",
@@ -30,18 +35,78 @@
     "postalCode": "104-0054",
     "addressCountry": "JP"
   },
-  "sameAs": ["https://www.instagram.com/omnivore_tokyo/"],
+  "sameAs": [
+    "https://www.instagram.com/omnivore_tokyo/",
+    "https://tabelog.com/tokyo/A1313/A131302/13319433/"
+  ],
   "priceRange": "¥500–¥2,000",
   "currenciesAccepted": "JPY",
   "paymentAccepted": "Cash, Credit Card, IC card, QR code payment",
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Thursday","Friday","Saturday"], "opens": "14:00", "closes": "24:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "14:00", "closes": "22:00" }
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "14:00",
+      "closes": "23:59"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "14:00",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2026-12-30",
+      "validThrough": "2027-01-06"
+    }
   ],
   "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "English menu", "value": true }
-  ]
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Free Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "English menu",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "No cover charge",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Solo guests welcome",
+      "value": true
+    }
+  ],
+  "@id": "https://socialparloromnivore.github.io/omnivore-menu/about.html#bar",
+  "image": "https://socialparloromnivore.github.io/omnivore-menu/images/omnivore_info_card.png",
+  "hasMap": "https://g.page/r/CW3z-mFdtukyEAE",
+  "acceptsReservations": true,
+  "servesCuisine": [
+    "Japanese whisky",
+    "Sake",
+    "Shochu",
+    "Craft gin",
+    "Ramen"
+  ],
+  "knowsLanguage": [
+    "ja",
+    "en"
+  ],
+  "maximumAttendeeCapacity": 8
 }
 </script>
 <style>
