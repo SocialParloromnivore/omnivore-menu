@@ -13,7 +13,7 @@
  *  ACCEPT    … 'on' / 'off'。off にするとセルフ注文を止められる
  */
 var SHEET = '注文';
-var HEAD = ['受付日時', '注文ID', '席', '品名', '単位', '飲み方', '単価', '数量', '小計', 'メモ', '状態', '提供日時'];
+var HEAD = ['受付日時', '注文ID', '席', '品名', '単位', '飲み方', '単価', '数量', '小計', 'メモ', '状態', '提供日時', '添え物'];
 
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -44,7 +44,7 @@ function doGet(e) {
   var q = e.parameter || {};
   if (q.action === 'list') {
     if (q.a !== prop_('ADMIN_KEY')) return out_({ ok: false, error: 'key' });
-    return out_({ ok: true, orders: list_() });
+    return out_({ ok: true, orders: list_(), accept: prop_('ACCEPT') !== 'off' });
   }
   return out_({ ok: true, service: 'omnivore-order' });
 }
@@ -53,6 +53,8 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'bad' }); }
   if (d.action === 'status') return out_(status_(d));
+  if (d.action === 'garnish') return out_(garnish_(d));
+  if (d.action === 'accept') return out_(accept_(d));
   return out_(order_(d));
 }
 
@@ -79,7 +81,7 @@ function order_(d) {
       var qty = Math.max(1, Math.min(10, parseInt(i.qty, 10) || 1));
       var price = Math.max(0, parseInt(i.price, 10) || 0);
       return [now, id, seat, String(i.name).slice(0, 80), String(i.unit || '').slice(0, 20), String(i.style || '').slice(0, 40),
-        price, qty, price * qty, n === 0 ? memo : '', '未提供', ''];
+        price, qty, price * qty, n === 0 ? memo : '', '未提供', '', ''];
     });
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEAD.length).setValues(rows);
     return { ok: true, id: id };
@@ -100,7 +102,7 @@ function list_() {
     var id = r[1];
     if (!map[id]) { map[id] = { id: id, ts: t.toISOString(), seat: r[2], items: [], memo: '', status: 'served' }; order.push(id); }
     var o = map[id];
-    o.items.push({ name: r[3], unit: r[4], style: r[5], price: r[6], qty: r[7] });
+    o.items.push({ name: r[3], unit: r[4], style: r[5], price: r[6], qty: r[7], garnish: r[12] || '' });
     if (r[9]) o.memo = r[9];
     if (r[10] === '未提供') o.status = 'open';
   });
@@ -121,4 +123,29 @@ function status_(d) {
     });
     return { ok: true };
   } finally { lock.releaseLock(); }
+}
+
+// 店主がタイムラインで付ける添え物（ライム・レモン・オレンジ）。注文内の何品目か(idx)で行を特定
+function garnish_(d) {
+  if (d.a !== prop_('ADMIN_KEY')) return { ok: false, error: 'key' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+    var last = sh.getLastRow(); if (last < 2) return { ok: true };
+    var start = Math.max(2, last - 399);
+    var ids = sh.getRange(start, 2, last - start + 1, 1).getValues(), n = 0;
+    for (var i = 0; i < ids.length; i++) {
+      if (ids[i][0] !== d.id) continue;
+      if (n === d.idx) { sh.getRange(start + i, 13).setValue(String(d.garnish || '').slice(0, 40)); break; }
+      n++;
+    }
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+// タイムラインからセルフ注文の受付を止める／再開する
+function accept_(d) {
+  if (d.a !== prop_('ADMIN_KEY')) return { ok: false, error: 'key' };
+  PropertiesService.getScriptProperties().setProperty('ACCEPT', d.on ? 'on' : 'off');
+  return { ok: true, accept: !!d.on };
 }

@@ -30,6 +30,7 @@
 
   C.sendOrder = function (payload) {
     if (C.demo) {
+      if (localStorage.getItem('omni_demo_accept') === 'off') return Promise.resolve({ ok: false, error: 'closed' });
       var a = dload();
       var id = 'D' + Date.now().toString(36).toUpperCase();
       a.push({ id: id, ts: new Date().toISOString(), seat: payload.seat, items: payload.items, memo: payload.memo || '', status: 'open' });
@@ -42,7 +43,7 @@
     }).then(function (r) { return r.json(); });
   };
   C.listOrders = function (adminKey) {
-    if (C.demo) return Promise.resolve({ ok: true, orders: dload() });
+    if (C.demo) return Promise.resolve({ ok: true, orders: dload(), accept: localStorage.getItem('omni_demo_accept') !== 'off' });
     return fetch(C.ENDPOINT + '?action=list&a=' + encodeURIComponent(adminKey) + '&t=' + Date.now()).then(function (r) { return r.json(); });
   };
   C.setStatus = function (adminKey, id, status) {
@@ -54,6 +55,19 @@
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'status', a: adminKey, id: id, status: status })
     }).then(function (r) { return r.json(); });
+  };
+  C.setGarnish = function (adminKey, id, idx, garnish) {
+    if (C.demo) {
+      var a = dload(); a.forEach(function (o) { if (o.id === id && o.items[idx]) o.items[idx].garnish = garnish; }); dsave(a);
+      return Promise.resolve({ ok: true });
+    }
+    return fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'garnish', a: adminKey, id: id, idx: idx, garnish: garnish }) }).then(function (r) { return r.json(); });
+  };
+  C.setAccept = function (adminKey, on) {
+    if (C.demo) { localStorage.setItem('omni_demo_accept', on ? 'on' : 'off'); return Promise.resolve({ ok: true }); }
+    return fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'accept', a: adminKey, on: on }) }).then(function (r) { return r.json(); });
   };
   C.clearDemo = function () { dsave([]); };
 })();

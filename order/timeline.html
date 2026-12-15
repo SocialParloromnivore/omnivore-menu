@@ -32,6 +32,12 @@ ul{list-style:none;font-size:19px;line-height:1.45}
 li{padding:4px 0;border-bottom:1px dashed #f0d0e0;display:flex;gap:8px}
 li .q{font-weight:800;color:#FF2E8B;min-width:38px}
 li small{display:block;font-size:13px;color:#8C4D72}
+li .nm{flex:1}
+.gar{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.gar button{font-size:13px;padding:5px 10px;border-radius:999px;border:1.5px solid #e6c6d6;background:#fff;color:#8C4D72;font-weight:700}
+.gar button.on{background:#2E9E3A;border-color:#2E9E3A;color:#fff}
+.gar button.on.lemon{background:#E3B400;border-color:#E3B400}.gar button.on.orange{background:#F07B00;border-color:#F07B00}
+#acc{background:#2E9E3A;border-color:#2E9E3A}#acc.off{background:#555;border-color:#999}
 .memo{background:#FFF4C2;border-radius:8px;padding:8px;font-size:15px}
 .serve{background:#14000C;color:#fff;font-size:17px;font-weight:700;border-radius:12px;padding:14px}
 .card.done .serve{background:#888}
@@ -40,7 +46,7 @@ li small{display:block;font-size:13px;color:#8C4D72}
 </style>
 </head>
 <body>
-<header><h1>🍻 注文タイムライン</h1><span class="st" id="st">—</span><button id="toggle">提供済みも表示</button></header>
+<header><h1>🍻 注文タイムライン</h1><span class="st" id="st">—</span><button id="acc">受付中</button><button id="toggle">提供済みも表示</button></header>
 <div id="demo">デモモード：この端末の注文画面から入れた注文だけ表示されます <button id="clear" style="margin-left:8px;padding:2px 8px;border-radius:6px;background:#eee">デモ注文を全消去</button></div>
 <div id="start"><button id="go">受付を開始する</button><p>タップすると新着の音が鳴るようになります。<br>iPadは画面ロックしないよう「自動ロック：なし」にしておくと安心です。</p></div>
 <div id="list"></div>
@@ -52,7 +58,8 @@ var C = window.OMNI_ORDER, $ = function(i){ return document.getElementById(i); }
 var qs = new URLSearchParams(location.search);
 if (qs.get('a')) localStorage.setItem('omni_admin', qs.get('a'));
 var ADMIN = localStorage.getItem('omni_admin') || '';
-var showDone = false, known = null, ctx = null, lastOrders = [], fresh = {};
+var GARN = [['lime','ライム'],['lemon','レモン'],['orange','オレンジ']];
+var accepting = true, showDone = false, known = null, ctx = null, lastOrders = [], fresh = {};
 if (C.demo) $('demo').style.display = 'block';
 
 function beep(){
@@ -73,6 +80,13 @@ $('go').onclick = function(){
   $('start').style.display='none'; wake(); poll(); setInterval(poll, C.POLL_MS); setInterval(render, 30000);
 };
 $('toggle').onclick = function(){ showDone=!showDone; this.textContent = showDone ? '未提供だけ表示' : '提供済みも表示'; render(); };
+function paintAcc(){ var b=$('acc'); b.classList.toggle('off', !accepting); b.textContent = accepting ? '● 受付中' : '■ 受付停止中'; }
+$('acc').onclick = function(){
+  var next = !accepting;
+  if (!confirmBar(next)) return;
+  accepting = next; paintAcc(); C.setAccept(ADMIN, next).then(poll);
+};
+function confirmBar(next){ return true; }
 $('clear').onclick = function(){ C.clearDemo(); known=null; poll(); };
 
 function poll(){
@@ -81,6 +95,7 @@ function poll(){
     var ids = r.orders.map(function(o){ return o.id; });
     if (known) { var nw = ids.filter(function(id){ return known.indexOf(id)<0; }); if (nw.length){ beep(); nw.forEach(function(id){ fresh[id]=Date.now(); }); } }
     known = ids; lastOrders = r.orders;
+    if (typeof r.accept === 'boolean') { accepting = r.accept; paintAcc(); }
     $('st').textContent = '更新 ' + new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     render();
   }).catch(function(){ $('st').textContent = '通信エラー（再試行中）'; });
@@ -96,11 +111,21 @@ function render(){
     var total = o.items.reduce(function(a,i){ return a+i.price*i.qty; },0);
     return '<div class="card'+(o.status!=='open'?' done':'')+(isNew?' new':'')+'">'+
       '<div class="top"><div class="seat">'+esc(o.seat)+'</div><div class="when"><b>'+t.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+'</b><span class="age'+(min>=10&&o.status==='open'?' warn':'')+'">'+(min<1?'たった今':min+'分前')+'</span></div></div>'+
-      '<ul>'+o.items.map(function(i){ return '<li><span class="q">×'+esc(i.qty)+'</span><span>'+esc(i.name)+'<small>'+esc([i.unit,i.style].filter(Boolean).join('・'))+'</small></span></li>'; }).join('')+'</ul>'+
+      '<ul>'+o.items.map(function(i,idx){
+        var g = (i.garnish||'').split('・').filter(Boolean);
+        var chips = GARN.map(function(x){ return '<button class="'+x[0]+(g.indexOf(x[1])>=0?' on':'')+'" data-id="'+esc(o.id)+'" data-idx="'+idx+'" data-g="'+x[1]+'">'+(g.indexOf(x[1])>=0?'✓ ':'＋')+x[1]+'</button>'; }).join('');
+        return '<li><span class="q">×'+esc(i.qty)+'</span><span class="nm">'+esc(i.name)+'<small>'+esc([i.unit,i.style].filter(Boolean).join('・'))+'</small>'+(o.status==='open'?'<div class="gar">'+chips+'</div>':(g.length?'<small>🍋 '+esc(g.join('・'))+'</small>':''))+'</span></li>'; }).join('')+'</ul>'+
       (o.memo?'<div class="memo">📝 '+esc(o.memo)+'</div>':'')+
       '<div class="sum">参考 ¥'+total.toLocaleString()+'</div>'+
       '<button class="serve" data-id="'+esc(o.id)+'" data-s="'+(o.status==='open'?'served':'open')+'">'+(o.status==='open'?'✓ 提供済みにする':'↩ 未提供に戻す')+'</button></div>';
   }).join('');
+  $('list').querySelectorAll('.gar button').forEach(function(b){ b.onclick=function(){
+    var o = lastOrders.find(function(x){ return x.id===b.dataset.id; }), it = o.items[+b.dataset.idx];
+    var g = (it.garnish||'').split('・').filter(Boolean), k = g.indexOf(b.dataset.g);
+    if (k<0) g.push(b.dataset.g); else g.splice(k,1);
+    it.garnish = g.join('・'); render();
+    C.setGarnish(ADMIN, o.id, +b.dataset.idx, it.garnish);
+  }; });
   $('list').querySelectorAll('.serve').forEach(function(b){ b.onclick=function(){
     b.disabled = true; b.textContent='…';
     lastOrders.forEach(function(o){ if(o.id===b.dataset.id) o.status=b.dataset.s; });
