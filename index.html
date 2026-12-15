@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-12e -->
+<!-- omnivore-menu build 2026-12-15a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -408,6 +408,7 @@ const IMAGES = {
   "old_pali_road": "images/old_pali_road.jpg",
   "wild_turkey_8": "images/wild_turkey_8.jpg",
   "woodford_reserve": "images/woodford_reserve.jpg",
+  "harper_12": "images/harper_12.jpg",
   "jameson": "images/jameson.jpg",
   "jack_daniels": "images/jack_daniels.jpg",
   "makers_mark": "images/makers_mark.jpg",
@@ -558,7 +559,8 @@ const MENU = [
       {
         id: "limited-drink", name: "ドリンク", nameEn: "Drink",
         items: [
-          { name: "どん兵衛の出汁割り", img: "donbei_can", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。カウンターに並んでいるカップ酒からお好きな1本を選んでいただき、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><b>黒松剣菱を選んだ場合のみ ¥1,500 になります</b>" }
+          { name: "どん兵衛の出汁割り", img: "donbei_can", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。カウンターに並んでいるカップ酒からお好きな1本を選んでいただき、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><b>黒松剣菱を選んだ場合のみ ¥1,500 になります</b>" },
+          { name: "I.W.ハーパー 12年", addon: true, img: "harper_12", unit: "1杯", price: 1200, desc: "<b>数量限定・2本のみ</b>。ケンタッキーの老舗バーボン、I.W.ハーパーの12年熟成。ダイヤカットのボトルでもおなじみの一本で、長い熟成によるまろやかな口当たりと、バニラやキャラメルを思わせる甘い香り。ストレートやロックでゆっくりどうぞ。無くなり次第終了です。" }
         ]
       }
     ]
@@ -1054,6 +1056,7 @@ var I18N = {
     "ワイルドターキー 8年": { n: "Wild Turkey 8 Year", d: "A straight bourbon from Austin Nichols in Kentucky. Bottled at 101 proof, with bold vanilla, caramel and spice. Big-boned, classic bourbon." },
     "メーカーズマーク": { n: "Maker's Mark", d: "Handmade bourbon from Star Hill Farm in Loretto, Kentucky. Wheat in the mash bill gives a soft palate and caramel sweetness. The red wax seal is known the world over." },
     "メーカーズマーク 46": { n: "Maker's Mark 46", d: "Fully matured Maker's Mark finished for several more months with ten seared French oak staves in the barrel. The wheated softness stays, while vanilla, caramel and spice run deeper and longer. Bottled at 46% for a fuller body." },
+    "I.W.ハーパー 12年": { n: "I.W. Harper 12 Year", d: "<b>Limited: just 2 bottles.</b> A 12-year-old Kentucky bourbon from the long-established I.W. Harper, known for its diamond-cut bottle. Long ageing gives a mellow palate with sweet vanilla and caramel notes. Best neat or on the rocks. Gone when it's gone." },
     "ウッドフォードリザーブ": { n: "Woodford Reserve", d: "Kentucky straight bourbon from one of the state's oldest distillery sites, in Versailles. Triple distillation in copper pot stills gives it a smooth, layered character: dried fruit, vanilla, a touch of spice and toasted oak, with a long, gentle finish. Good on the rocks or as a highball. 43.2% ABV." },
     "ジャックダニエル": { n: "Jack Daniel's", d: "A sour mash whiskey from Lynchburg, Tennessee. The charcoal mellowing process gives its distinctive smoothness, with vanilla and caramel sweetness. The best-selling American whiskey in the world." },
     "オールドパリロード": { n: "Old Pali Road", d: "A rare, hand-crafted whiskey made in Hawaii by the Ko'olau Distillery. Fruity and smooth, born of Oahu's nature and its makers' craft. The label, evoking the Hawaiian landscape, is worth a look too." },
