@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-15e -->
+<!-- omnivore-menu build 2026-12-15f -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -283,6 +283,18 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #genre-desc { font-size: 11px; }
 }
 /* メインページ：全デバイスでセンター寄せ・スクロール可能 */
+#drink-grid.top-grid.top-wide { max-width: 980px; }
+.ord-wrap { display:flex; flex-direction:column; align-items:center; gap:clamp(14px,2.4vw,26px); padding:clamp(14px,3vw,32px) 16px; }
+.ord-hello { font-size:clamp(16px,2.6vw,24px); font-weight:600; color:#222; text-align:center; }
+.ord-cards { display:flex; align-items:stretch; justify-content:center; gap:clamp(10px,2vw,22px); width:100%; }
+.ord-card { flex:1 1 0; max-width:400px; background:#fff; border:1.5px solid var(--border); border-radius:20px; padding:clamp(16px,2.4vw,26px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px,1.6vw,16px); text-align:center; box-shadow:0 6px 20px rgba(255,46,139,0.08); }
+.ord-card p { font-size:clamp(13px,1.6vw,16px); line-height:1.9; color:#444; white-space:nowrap; }
+.ord-ttl { font-size:clamp(16px,2.2vw,22px); font-weight:600; color:var(--pink-dim); }
+.ord-qr { width:clamp(140px,18vw,200px); aspect-ratio:1; }
+.ord-qr svg { width:100%; height:100%; display:block; }
+.ord-or { align-self:center; font-size:13px; color:var(--text-muted); font-weight:500; }
+.ord-btn { background:var(--pink); color:#fff; border:0; border-radius:999px; padding:14px 28px; font-family:inherit; font-size:clamp(15px,1.9vw,18px); font-weight:600; cursor:pointer; }
+@media (max-width:700px) { .ord-cards { flex-direction:column; align-items:center; } .ord-card { width:100%; } }
 #drink-grid.top-grid {
   display: block !important;
   overflow-y: auto;
@@ -1199,6 +1211,24 @@ function omPrice(item) {
   if (item.addon) { var aj = item.addonJa ? item.addonJa : '割り物 +100（税込）'; var ae = item.addonEn ? item.addonEn : 'Mixer +¥100 (incl. tax)'; s = s + '<span class="addon">' + (LANG === 'ja' ? aj : ae) + '</span>'; }
   return s;
 }
+// ===== セルフ注文（店内iPadのメインページにQRを出す） =====
+var ORDER_K = (function(){
+  try {
+    var q = new URLSearchParams(location.search).get('ok');
+    if (q === 'off') localStorage.removeItem('omni_order_k'); else if (q) localStorage.setItem('omni_order_k', q);
+    return localStorage.getItem('omni_order_k') || '';
+  } catch (e) { return ''; }
+})();
+function omDrawOrderQr() {
+  var url = new URL('order/?k=' + encodeURIComponent(ORDER_K), location.href.split('?')[0]).href;
+  function draw() {
+    var el = document.getElementById('order-qr'); if (!el) return;
+    var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  }
+  if (window.qrcode) return draw();
+  var sc = document.createElement('script'); sc.src = 'order/qrcode.js'; sc.onload = draw; document.head.appendChild(sc);
+}
 const REVIEW_URL = 'https://g.page/r/CW3z-mFdtukyEAE/review';
 function renderKanpai() {
   var k = document.getElementById('kanpai-msg');
@@ -1297,7 +1327,7 @@ function renderContent() {
     document.getElementById('genre-title').textContent = '';
     document.getElementById('genre-desc').textContent = '';
     const topGrid = document.getElementById('drink-grid');
-    topGrid.classList.add('top-grid');
+    topGrid.classList.add('top-grid'); topGrid.classList.remove('top-wide');
     const wrapStyle = 'display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(16px,4vw,40px) 20px;gap:clamp(20px,4vw,36px);';
     const qrBig = 'width:clamp(180px,45vw,260px);height:clamp(180px,45vw,260px);object-fit:contain;';
     let inner = '';
@@ -1324,6 +1354,30 @@ function renderContent() {
         <img src="${IMAGES['qr_line']}" alt="LINE" style="${qrBig}">
         <p style="text-align:center;font-size:clamp(13px,2vw,16px);color:#555;line-height:2;">${LANG === 'ja' ? 'QRコードから<br>LINE公式アカウントを追加いただけます。' : I18N.ui.lineNote}</p>
       `;
+    } else if (ORDER_K) {
+      // セルフ注文あり版（店内iPadだけ。?ok=合言葉 で一度開くと有効、?ok=off で元に戻る）
+      const ja = LANG === 'ja';
+      const next = MENU[1] ? MENU[1].id : 'food';
+      topGrid.classList.add('top-wide');
+      topGrid.innerHTML = `
+        <div class="ord-wrap">
+          <p class="ord-hello">${ja ? 'ご来店いただきありがとうございます。' : 'Welcome, and thank you for coming.'}</p>
+          <div class="ord-cards">
+            <div class="ord-card">
+              <div class="ord-ttl">📱 ${ja ? 'ご自分のスマホで注文' : 'Order from your phone'}</div>
+              <div id="order-qr" class="ord-qr"></div>
+              <p>${ja ? 'QRコードを読み取り、<br>お席を選んでご注文ください。' : 'Scan the QR code, tap your seat,<br>and place your order.'}</p>
+            </div>
+            <div class="ord-or">${ja ? 'または' : 'or'}</div>
+            <div class="ord-card">
+              <div class="ord-ttl">🗣 ${ja ? '口頭で注文' : 'Order by voice'}</div>
+              <p>${ja ? 'メニューをご覧のうえ、<br>見えているお酒も含めて<br>お気軽に店主へお申し付けください。' : 'Browse the menu and just tell the owner<br>what you would like — including<br>any bottle you can see.'}</p>
+              <button class="ord-btn" onclick="selectGenre('${next}')">${ja ? 'メニューを見る ›' : 'See the menu ›'}</button>
+            </div>
+          </div>
+        </div>`;
+      omDrawOrderQr();
+      return;
     } else {
       inner = `
         <div style="text-align:center;line-height:2;font-size:clamp(13px,2vw,15px);color:#444;max-width:460px;">
@@ -1355,7 +1409,7 @@ function renderContent() {
   document.getElementById('genre-desc').textContent = (LANG === 'ja') ? desc : (I18N.genreDesc[genre.id] ? I18N.genreDesc[genre.id] : desc);
 
   const grid = document.getElementById('drink-grid');
-  grid.classList.remove('top-grid');
+  grid.classList.remove('top-grid'); grid.classList.remove('top-wide');
   if (currentSubId !== "ramen-toppings") items = [...items].sort((a, b) => a.price - b.price);
   grid.innerHTML = items.map((item, i) => {
     const mediaHtml = item.img && IMAGES[item.img]
