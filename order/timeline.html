@@ -43,13 +43,34 @@ li .nm{flex:1}
 .card.done .serve{background:#888}
 .empty{grid-column:1/-1;text-align:center;opacity:.6;padding:80px 0;font-size:16px}
 .sum{font-size:13px;color:#8C4D72;text-align:right}
+.who{font-size:15px;font-weight:700;color:#14000C}.tag{display:inline-block;font-size:11px;background:#14000C;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+#staffbtn{background:#fff;color:#FF2E8B;border-color:#fff}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none}
+#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,520px);max-height:92vh;overflow:auto;background:#fff;color:#14000C;border-radius:20px;padding:20px;z-index:21;display:none}
+#panel h2{font-size:20px;margin-bottom:12px}#panel label{display:block;font-size:13px;color:#8C4D72;margin:14px 0 6px;font-weight:700}
+.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.seats button{aspect-ratio:1;border-radius:50%;border:2px solid #FF2E8B;background:#fff;color:#FF2E8B;font-size:18px;font-weight:800}
+.seats button.on{background:#FF2E8B;color:#fff}
+#panel input{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid #e6c6d6;border-radius:12px}
+.sitems{display:flex;flex-direction:column;gap:8px}.sitem{display:flex;align-items:center;gap:10px;border:1.5px solid #e6c6d6;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700}
+.sitem span{flex:1}.sitem small{color:#8C4D72;font-weight:400}.sitem .qb{width:36px;height:36px;border-radius:50%;border:1.5px solid #FF2E8B;background:#fff;color:#FF2E8B;font-size:20px;font-weight:800}.sitem b{min-width:22px;text-align:center}
+#panel .row{display:flex;gap:10px;margin-top:18px}#panel .row button{flex:1;padding:15px;border-radius:14px;font-size:17px;font-weight:700}
+#p-ok{background:#FF2E8B;color:#fff}#p-ok:disabled{opacity:.4}#p-x{background:#eee;color:#14000C}
 </style>
 </head>
 <body>
-<header><h1>🍻 注文タイムライン</h1><span class="st" id="st">—</span><button id="acc">受付中</button><button id="toggle">提供済みも表示</button></header>
+<header><h1>🍻 注文タイムライン</h1><span class="st" id="st">—</span><button id="staffbtn">＋ 店主入力</button><button id="acc">受付中</button><button id="toggle">提供済みも表示</button></header>
 <div id="demo">デモモード：この端末の注文画面から入れた注文だけ表示されます <button id="clear" style="margin-left:8px;padding:2px 8px;border-radius:6px;background:#eee">デモ注文を全消去</button></div>
 <div id="start"><button id="go">受付を開始する</button><p>タップすると新着の音が鳴るようになります。<br>iPadは画面ロックしないよう「自動ロック：なし」にしておくと安心です。</p></div>
 <div id="list"></div>
+<div id="veil"></div>
+<div id="panel">
+  <h2>店主入力</h2>
+  <label>席（複数OK）</label><div class="seats" id="p-seats"></div>
+  <label>お客様のお名前</label><input id="p-name" placeholder="例：xakiさん" autocomplete="off">
+  <label>入れるもの</label><div class="sitems" id="p-items"></div>
+  <label>メモ（キープボトル名など）</label><input id="p-memo" placeholder="例：サントリー角" autocomplete="off">
+  <div class="row"><button id="p-x">やめる</button><button id="p-ok" disabled>入れる</button></div>
+</div>
 <script src="config.js"></script>
 <script src="common.js"></script>
 <script>
@@ -87,13 +108,38 @@ $('acc').onclick = function(){
   accepting = next; paintAcc(); C.setAccept(ADMIN, next).then(poll);
 };
 function confirmBar(next){ return true; }
+var pSeats=[], pQty=[];
+function openPanel(){
+  pSeats=[]; pQty=C.STAFF_ITEMS.map(function(){ return 0; }); $('p-name').value=''; $('p-memo').value='';
+  $('p-seats').innerHTML=[1,2,3,4,5,6,7,8].map(function(n){ return '<button data-n="'+n+'">'+n+'</button>'; }).join('');
+  $('p-seats').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ var n=b.dataset.n, i=pSeats.indexOf(n); if(i<0) pSeats.push(n); else pSeats.splice(i,1); b.classList.toggle('on', i<0);
+    var k=C.STAFF_ITEMS.findIndex(function(x){ return x.unit==='1人'; }); if(k>=0) pQty[k]=pSeats.length; paintP(); }; });
+  paintP(); $('veil').style.display='block'; $('panel').style.display='block';
+}
+function paintP(){
+  $('p-items').innerHTML=C.STAFF_ITEMS.map(function(x,i){ return '<div class="sitem"><span>'+esc(x.name)+' <small>¥'+x.price.toLocaleString()+' / '+esc(x.unit)+'</small></span><button class="qb" data-i="'+i+'" data-d="-1">−</button><b>'+pQty[i]+'</b><button class="qb" data-i="'+i+'" data-d="1">＋</button></div>'; }).join('');
+  $('p-items').querySelectorAll('.qb').forEach(function(b){ b.onclick=function(){ var i=+b.dataset.i; pQty[i]=Math.max(0,Math.min(10,pQty[i]+ +b.dataset.d)); paintP(); }; });
+  $('p-ok').disabled = !(pSeats.length && pQty.some(function(q){ return q>0; }));
+}
+function closePanel(){ $('veil').style.display='none'; $('panel').style.display='none'; }
+$('staffbtn').onclick=openPanel; $('p-x').onclick=closePanel; $('veil').onclick=closePanel;
+$('p-ok').onclick=function(){
+  var items=C.STAFF_ITEMS.map(function(x,i){ return { name:x.name, unit:x.unit, style:'', price:x.price, qty:pQty[i] }; }).filter(function(x){ return x.qty>0; });
+  pSeats.sort(function(a,b){ return a-b; });
+  $('p-ok').disabled=true;
+  C.staffOrder(ADMIN, { seat:pSeats.join('・'), items:items, name:$('p-name').value.trim(), memo:$('p-memo').value.trim() }).then(function(r){
+    if(!r||!r.ok){ alertBar('入れられませんでした'); $('p-ok').disabled=false; return; }
+    closePanel(); showDone=true; $('toggle').textContent='未提供だけ表示'; poll();
+  }).catch(function(){ alertBar('通信エラー'); $('p-ok').disabled=false; });
+};
+function alertBar(m){ $('st').textContent=m; }
 $('clear').onclick = function(){ C.clearDemo(); known=null; poll(); };
 
 function poll(){
   C.listOrders(ADMIN).then(function(r){
     if (!r || !r.ok) { $('st').textContent = r && r.error==='key' ? '管理キーが違います' : '取得エラー'; return; }
     var ids = r.orders.map(function(o){ return o.id; });
-    if (known) { var nw = ids.filter(function(id){ return known.indexOf(id)<0; }); if (nw.length){ beep(); nw.forEach(function(id){ fresh[id]=Date.now(); }); } }
+    if (known) { var nw = ids.filter(function(id){ return known.indexOf(id)<0 && id.charAt(0)!=='S'; }); if (nw.length){ beep(); nw.forEach(function(id){ fresh[id]=Date.now(); }); } }
     known = ids; lastOrders = r.orders;
     if (typeof r.accept === 'boolean') { accepting = r.accept; paintAcc(); }
     $('st').textContent = '更新 ' + new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -110,7 +156,7 @@ function render(){
     var isNew = fresh[o.id] && Date.now()-fresh[o.id] < 60000;
     var total = o.items.reduce(function(a,i){ return a+i.price*i.qty; },0);
     return '<div class="card'+(o.status!=='open'?' done':'')+(isNew?' new':'')+'">'+
-      '<div class="top"><div class="seat">'+esc(o.seat)+'</div><div class="when"><b>'+t.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+'</b><span class="age'+(min>=10&&o.status==='open'?' warn':'')+'">'+(min<1?'たった今':min+'分前')+'</span></div></div>'+
+      '<div class="top"><div class="seat">'+esc(o.seat)+'</div><div class="when">'+(o.name||o.staff?'<span class="who">'+esc(o.name||'')+(o.staff?'<span class="tag">店主入力</span>':'')+'</span>':'')+'<b>'+t.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+'</b><span class="age'+(min>=10&&o.status==='open'?' warn':'')+'">'+(min<1?'たった今':min+'分前')+'</span></div></div>'+
       '<ul>'+o.items.map(function(i,idx){
         var g = (i.garnish||'').split('・').filter(Boolean);
         var chips = GARN.map(function(x){ return '<button class="'+x[0]+(g.indexOf(x[1])>=0?' on':'')+'" data-id="'+esc(o.id)+'" data-idx="'+idx+'" data-g="'+x[1]+'">'+(g.indexOf(x[1])>=0?'✓ ':'＋')+x[1]+'</button>'; }).join('');

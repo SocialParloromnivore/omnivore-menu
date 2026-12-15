@@ -5,6 +5,10 @@ window.OMNI_ORDER = {
   ENDPOINT: '',            // Google Apps Script の Web アプリURL（https://script.google.com/macros/s/.../exec）
   SEATS: 8,
   POLL_MS: 4000,           // タイムラインの更新間隔
+  // 店主がタイムラインから入れるボタン（売価表 §9：蒸留酒キープボトルは ¥2,000/人）
+  STAFF_ITEMS: [
+    { name: 'ボトルチャージ', unit: '1人', price: 2000 }
+  ],
   // 割り物の付く品（addon: true）で選べる飲み方。price は単価への加算額。
   STYLES: [
     { id: 'straight', ja: 'ストレート', price: 0 },

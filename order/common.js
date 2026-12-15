@@ -69,5 +69,14 @@
     return fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'accept', a: adminKey, on: on }) }).then(function (r) { return r.json(); });
   };
+  C.staffOrder = function (adminKey, payload) {
+    if (C.demo) {
+      var a = dload(), id = 'S' + Date.now().toString(36).toUpperCase();
+      a.push({ id: id, ts: new Date().toISOString(), seat: payload.seat, items: payload.items, memo: payload.memo || '', name: payload.name || '', staff: true, status: 'served' });
+      dsave(a); return Promise.resolve({ ok: true, id: id });
+    }
+    return fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: 'staff', a: adminKey }, payload)) }).then(function (r) { return r.json(); });
+  };
   C.clearDemo = function () { dsave([]); };
 })();
