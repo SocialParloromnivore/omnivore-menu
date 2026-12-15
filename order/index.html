@@ -53,6 +53,9 @@ header .brand{font-size:17px;font-weight:500}header .brand i{font-weight:300}
 #ghead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10}
 #back{background:var(--pink-bg);color:var(--pink-dim);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;flex:none}
 #gtitle{font-size:17px;font-weight:700}
+#sbar{padding:12px 12px 0}#q{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--border);border-radius:999px;background:#fff;-webkit-appearance:none}
+body.staff .wel{display:none}body.staff #seat h1::after{content:'（店主入力）';font-size:13px;color:#ff8cc6;margin-left:6px}
+.srow{margin-top:12px}.srow input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--border);border-radius:12px}.srow label{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px}.srow input[type=checkbox]{width:22px;height:22px;accent-color:#FF2E8B}
 #gl-title{font-size:18px;font-weight:700;margin:18px 16px 0}
 #seatgo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 6px 20px rgba(255,46,139,.35);display:block;width:min(88vw,360px);margin:0 auto 30px;background:var(--pink);color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700}
 #seatgo:disabled{opacity:1;background:#3a2c25;color:#a89080;box-shadow:none}
@@ -119,6 +122,7 @@ textarea{width:100%;margin-top:12px;border:1.5px solid var(--border);border-radi
 </section>
 
 <section id="menu" class="screen">
+  <div id="sbar"><input id="q" type="search" placeholder="🔍 品名でさがす（例：角、タコス、ジン）" autocomplete="off"></div>
   <div id="gl"><div id="gl-title">ジャンルを選んでください</div><div id="genres"></div></div>
   <div id="gv" style="display:none"><div id="ghead"><button id="back">‹ ジャンル一覧</button><span id="gtitle"></span></div><div id="list"></div></div>
 </section>
@@ -145,7 +149,9 @@ var C = window.OMNI_ORDER;
 var qs = new URLSearchParams(location.search);
 if (qs.get('k')) sessionStorage.setItem('omni_k', qs.get('k'));
 var KEY = sessionStorage.getItem('omni_k') || '';
-var seat = qs.get('s') || sessionStorage.getItem('omni_seat') || '';
+var STAFF = qs.get('staff')==='1', ADMIN = localStorage.getItem('omni_admin') || '';
+if (STAFF) document.body.classList.add('staff');
+var seat = STAFF ? '' : (qs.get('s') || sessionStorage.getItem('omni_seat') || '');
 var picked = seat ? seat.split('・') : [];
 var cart = []; // {key,name,unit,price,qty,style,stylePrice}
 var MENU, IMAGES, flat = {};
@@ -155,7 +161,7 @@ function show(id){ ['loading','blocked','seat','menu','done'].forEach(function(s
 function toast(msg){ var e=$('err'); e.innerHTML=msg; e.style.display='block'; setTimeout(function(){ e.style.display='none'; }, 3200); }
 
 if (C.demo) $('demo').style.display = 'block';
-if (!C.demo && !KEY) { show('blocked'); return; }
+if (!C.demo && !KEY && !STAFF) { show('blocked'); return; }
 
 // ---- 席 ----
 var POS = { 1:[262,96], 2:[206,96], 3:[150,96], 4:[56,170], 5:[56,228], 6:[56,286], 7:[56,344], 8:[56,402] };
@@ -225,6 +231,7 @@ $('seat-chip').onclick=function(){ picked = seat ? seat.split('・') : []; paint
 // ---- メニュー ----
 C.loadMenu().then(function(d){
   MENU = d.menu.filter(function(g){ return g.type !== 'top'; }); IMAGES = d.images;
+  if (STAFF) MENU.unshift({ id:'staff', name:'店主用', icon:'🧾', items:C.STAFF_ITEMS });
   buildTabs(); paintSeats();
   setChip(); show(seat ? 'menu' : 'seat');
 }).catch(function(e){ $('loading').innerHTML='<div class="center">メニューを読み込めませんでした。<br>店主にお声がけください。</div>'; console.error(e); });
@@ -239,21 +246,35 @@ function buildTabs(){
     b.onclick=function(){ renderList(g.id); $('gl').style.display='none'; $('gv').style.display='block'; window.scrollTo(0,0); }; $('genres').appendChild(b);
   });
 }
-function genreList(){ $('gv').style.display='none'; $('gl').style.display='block'; window.scrollTo(0,0); }
+function genreList(){ $('q').value=''; $('gv').style.display='none'; $('gl').style.display='block'; window.scrollTo(0,0); }
+var qT=null;
+$('q').addEventListener('input', function(){ clearTimeout(qT); qT=setTimeout(function(){
+  if (!$('q').value.trim()) { $('gv').style.display='none'; $('gl').style.display='block'; return; }
+  renderList('__q'); $('gl').style.display='none'; $('gv').style.display='block';
+}, 150); });
+function norm(t){ return (t||'').toLowerCase().replace(/[\u30a1-\u30f6]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0x60); }).replace(/\s+/g,''); }
 $('back').onclick = genreList;
-function itemKey(gid, it, i){ return gid+'|'+i+'|'+C.cleanName(it.name)+'|'+(it.unit||''); }
+function itemKey(gid, it, i){ return C.cleanName(it.name)+'|'+(it.unit||'')+'|'+it.price; }
 function unitTag(u){ return (u||'').replace(/ピース以上/,'P〜').replace(/ピース/,'P'); }
 function renderList(gid){
-  var g = MENU.find(function(x){ return x.id===gid; });
-  $('gtitle').textContent = (g.icon||'')+' '+g.name;
-  var groups = g.subs ? g.subs : [{ id:gid, name:'', items:g.items||[] }];
+  var g, groups;
+  if (gid==='__q') {
+    var q = norm($('q').value), hit = [];
+    MENU.forEach(function(G){ (G.subs||[{ id:G.id, items:G.items||[] }]).forEach(function(S){ (S.items||[]).forEach(function(it){ if (norm(C.cleanName(it.name)).indexOf(q)>=0) hit.push(Object.assign({ _sid:S.id, _food:G.id==='food' }, it)); }); }); });
+    $('gtitle').textContent = '🔍 「'+$('q').value.trim()+'」 '+hit.length+'件';
+    groups = [{ id:'__q', name:'', items:hit }];
+  } else {
+    g = MENU.find(function(x){ return x.id===gid; });
+    $('gtitle').textContent = (g.icon||'')+' '+g.name;
+    groups = g.subs ? g.subs : [{ id:gid, name:'', items:g.items||[] }];
+  }
   var h='', n=0;
   groups.forEach(function(s){
     if (!s.items || !s.items.length) return;
     // 元の並び順でキーを振ってから、同名（タコス1P/2P/3Pなど）をひとまとめにして安い順に並べる
     var rows = [];
-    s.items.forEach(function(it){ if (typeof it.price === 'number') rows.push({ it:it, k:itemKey(gid, it, n++), sub:s.id }); });
-    if (gid==='food') {
+    s.items.forEach(function(it){ if (typeof it.price === 'number') rows.push({ it:it, k:itemKey(gid, it, n++), sub:it._sid||s.id }); });
+    if (gid==='food' || (gid==='__q' && rows.some(function(r){ return r.it._food; }))) {
       var last = null; rows.forEach(function(r){ if (C.cleanName(r.it.name)==='カンペチャーノタコス') last = r; });
       if (last) { var t4 = Object.assign({}, last.it, { unit:'4ピース以上', price:C.TACO4.base, tacoMulti:true }); rows.push({ it:t4, k:itemKey(gid, t4, n++), sub:s.id }); }
     }
@@ -342,7 +363,7 @@ function pickRamen(k, it){
 function add(k, it, st){
   var ck = k + '|' + (st?st.id:'');
   var c = cart.find(function(x){ return x.ck===ck; });
-  if (c) c.qty++; else cart.push({ ck:ck, key:k, name:C.cleanName(it.name), unit:it.unit||'', price:it.price, qty:1, style:st?st.ja:'', stylePrice:st?st.price:0 });
+  if (c) c.qty++; else cart.push({ ck:ck, key:k, name:C.cleanName(it.name), unit:it.unit||'', price:it.price, qty:(it.perSeat ? Math.max(1, seat.split('・').length) : 1), style:st?st.ja:'', stylePrice:st?st.price:0 });
   renderList($('list').dataset.gid); renderBar();
 }
 function count(){ return cart.reduce(function(a,c){ return a+c.qty; },0); }
@@ -360,12 +381,13 @@ function renderCart(){
       (c.sub ? '<div class="qty"><span>×'+c.qty+'</span></div></div>' : c.bundle ? '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span></div></div>' :
       '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span><button data-d="1" data-i="'+i+'">＋</button></div></div>');
   });
-  h += '<textarea id="memo" placeholder="ご要望があれば（例：氷少なめ、マスタードあり、割り物はトニックで など）"></textarea>';
+  if (STAFF) h += '<div class="srow"><input type="text" id="sname" placeholder="お客様のお名前（任意）" autocomplete="off"><label><input type="checkbox" id="sserved"> もう出した（提供済みで記録）</label></div>';
+  h += '<textarea id="memo" placeholder="'+(STAFF?'メモ（キープボトル名など）':'ご要望があれば（例：氷少なめ、マスタードあり、割り物はトニックで など）')+'"></textarea>';
   h += '<div class="total"><span>合計（税込）</span><span>'+yen(sum())+'</span></div>';
   h += '<div class="note">お会計は最後にまとめて店主が確認します。量や銘柄で価格が変わる品は店主から一声かけます。</div>';
   h += '<button class="big" id="send">この内容で注文する</button><button class="ghost" id="cart-x">メニューに戻る</button>';
-  var memo = $('memo') ? $('memo').value : '';
-  $('cart-sheet').innerHTML = h; $('memo').value = memo; openSheet('cart-sheet');
+  var memo = $('memo') ? $('memo').value : '', sn = $('sname') ? $('sname').value : '', sv = $('sserved') ? $('sserved').checked : false;
+  $('cart-sheet').innerHTML = h; $('memo').value = memo; if (STAFF) { $('sname').value = sn; $('sserved').checked = sv; } openSheet('cart-sheet');
   $('cart-sheet').querySelectorAll('.qty button').forEach(function(b){ b.onclick=function(){
     var c=cart[+b.dataset.i]; c.qty+= +b.dataset.d; if(c.qty>10) c.qty=10;
     if(c.qty<=0){ cart.splice(+b.dataset.i,1); if(c.bundle && !c.sub) cart=cart.filter(function(x){ return x.bundle!==c.bundle; }); }
@@ -381,8 +403,14 @@ function send(){
   var btn=$('send'); btn.disabled=true; btn.textContent='送信中…';
   var items = cart.map(function(c){ return { name:c.name, unit:c.unit, style:c.style, price:c.price+c.stylePrice, qty:c.qty }; });
   var memo = ($('memo').value||'').slice(0,200);
-  C.sendOrder({ k:KEY, seat:seat, items:items, memo:memo }).then(function(r){
+  var req = STAFF ? C.staffOrder(ADMIN, { seat:seat, items:items, memo:memo, name:$('sname').value.trim(), served:$('sserved').checked }) : C.sendOrder({ k:KEY, seat:seat, items:items, memo:memo });
+  req.then(function(r){
     if (!r || !r.ok) throw new Error((r&&r.error)||'error');
+    if (STAFF) {
+      cart=[]; closeSheets(); seat=''; picked=[]; paintSeats(); setChip(); genreList(); show('seat'); toast(items.length+'品を入れました ✓');
+      try { parent.postMessage('omni-order', location.origin); } catch(e){}
+      return;
+    }
     var h = JSON.parse(sessionStorage.getItem('omni_hist')||'[]');
     h.push({ t:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}), seat:seat, items:items, memo:memo });
     sessionStorage.setItem('omni_hist', JSON.stringify(h));

@@ -76,6 +76,7 @@ function order_(d) {
   var cache = CacheService.getScriptCache(), ck = 'seat' + seat;
   if (!staff) { if (cache.get(ck)) return { ok: false, error: 'busy' }; cache.put(ck, '1', 10); }
   var name = String(d.name || '').slice(0, 40);
+  var done = staff && !!d.served; // 店主入力で「もう出した」にチェックしたとき
 
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
@@ -87,7 +88,7 @@ function order_(d) {
       var qty = Math.max(1, Math.min(10, parseInt(i.qty, 10) || 1));
       var price = Math.max(0, parseInt(i.price, 10) || 0);
       return [now, id, seat, String(i.name).slice(0, 80), String(i.unit || '').slice(0, 20), String(i.style || '').slice(0, 40),
-        price, qty, price * qty, n === 0 ? memo : '', staff ? '提供済' : '未提供', staff ? now : '', '', name, staff ? '店主' : 'お客様'];
+        price, qty, price * qty, n === 0 ? memo : '', done ? '提供済' : '未提供', done ? now : '', '', name, staff ? '店主' : 'お客様'];
     });
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEAD.length).setValues(rows);
     return { ok: true, id: id };

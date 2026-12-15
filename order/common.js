@@ -72,7 +72,7 @@
   C.staffOrder = function (adminKey, payload) {
     if (C.demo) {
       var a = dload(), id = 'S' + Date.now().toString(36).toUpperCase();
-      a.push({ id: id, ts: new Date().toISOString(), seat: payload.seat, items: payload.items, memo: payload.memo || '', name: payload.name || '', staff: true, status: 'served' });
+      a.push({ id: id, ts: new Date().toISOString(), seat: payload.seat, items: payload.items, memo: payload.memo || '', name: payload.name || '', staff: true, status: payload.served ? 'served' : 'open' });
       dsave(a); return Promise.resolve({ ok: true, id: id });
     }
     return fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
