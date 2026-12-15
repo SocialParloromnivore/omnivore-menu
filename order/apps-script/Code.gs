@@ -59,8 +59,9 @@ function doPost(e) {
 function order_(d) {
   if (d.k !== prop_('ORDER_KEY')) return { ok: false, error: 'key' };
   if (prop_('ACCEPT') === 'off') return { ok: false, error: 'closed' };
-  var seat = parseInt(d.seat, 10);
-  if (!(seat >= 1 && seat <= 8)) return { ok: false, error: 'seat' };
+  // 席は「5」や「5・6」（複数席まとめて注文）
+  var seat = String(d.seat || '');
+  if (!/^[1-8](・[1-8]){0,7}$/.test(seat)) return { ok: false, error: 'seat' };
   var items = (d.items || []).slice(0, 30).filter(function (i) { return i && i.name; });
   if (!items.length) return { ok: false, error: 'empty' };
   // 同じ席からの連打を防ぐ（10秒に1回まで）

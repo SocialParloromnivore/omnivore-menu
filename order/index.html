@@ -26,13 +26,22 @@ header .brand{font-size:17px;font-weight:500}header .brand i{font-weight:300}
 .bar.v{left:34%;top:30%;width:13%;height:68%}
 .inside{position:absolute;left:52%;top:52%;color:#B8977A;font-size:12px;line-height:1.5}
 .seat{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2.5px solid var(--pink);color:var(--pink);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(255,46,139,.15)}
-.seat.sel,.seat:active{background:var(--pink);color:#fff}
+.seat.sel{background:var(--pink);color:#fff}
 /* menu */
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;scrollbar-width:none}
+#tabs_unused{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:none;padding:8px 14px;border-radius:999px;background:var(--pink-bg);color:var(--pink-dim);font-size:14px;font-weight:500;white-space:nowrap}
 #tabs button.on{background:var(--pink);color:#fff}
 #list{padding:4px 12px 120px}
+#genres{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px 120px}
+#genres button{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px rgba(255,46,139,.06)}
+#genres .ic{font-size:34px;display:block}#genres .gn{font-size:15px;font-weight:700;display:block;margin-top:6px}#genres .gc{font-size:11px;color:var(--muted)}
+#ghead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10}
+#back{background:var(--pink-bg);color:var(--pink-dim);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;flex:none}
+#gtitle{font-size:17px;font-weight:700}
+#gl-title{font-size:18px;font-weight:700;margin:18px 16px 0}
+#seatgo{display:block;width:min(88vw,360px);margin:0 auto 30px;background:var(--pink);color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700}
+#seatgo:disabled{opacity:.35}
 .subh{font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 6px;letter-spacing:.04em}
 .item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;margin:8px 0}
 .item img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex:none;background:var(--pink-bg)}
@@ -79,16 +88,17 @@ textarea{width:100%;margin-top:12px;border:1.5px solid var(--border);border-radi
 
 <section id="seat" class="screen">
   <h1>お座りの席をタップしてください</h1>
-  <p class="sub">Tap your seat number</p>
+  <p class="sub">お連れ様とまとめて注文する場合は、皆さんの席を全部タップ<br>Tap your seat(s)</p>
   <div class="map" id="map">
     <div class="bar h"></div><div class="bar v"></div>
     <div class="inside">カウンター内<br>（店主）</div>
   </div>
+  <button id="seatgo" disabled>席を選んでください</button>
 </section>
 
 <section id="menu" class="screen">
-  <nav id="tabs"></nav>
-  <div id="list"></div>
+  <div id="gl"><div id="gl-title">ジャンルを選んでください</div><div id="genres"></div></div>
+  <div id="gv" style="display:none"><div id="ghead"><button id="back">‹ ジャンル一覧</button><span id="gtitle"></span></div><div id="list"></div></div>
 </section>
 
 <section id="done" class="screen">
@@ -113,7 +123,8 @@ var C = window.OMNI_ORDER;
 var qs = new URLSearchParams(location.search);
 if (qs.get('k')) sessionStorage.setItem('omni_k', qs.get('k'));
 var KEY = sessionStorage.getItem('omni_k') || '';
-var seat = parseInt(qs.get('s') || sessionStorage.getItem('omni_seat') || '0', 10) || 0;
+var seat = qs.get('s') || sessionStorage.getItem('omni_seat') || '';
+var picked = seat ? seat.split('・') : [];
 var cart = []; // {key,name,unit,price,qty,style,stylePrice}
 var MENU, IMAGES, flat = {};
 var $ = function(id){ return document.getElementById(id); };
@@ -129,30 +140,41 @@ var POS = { 1:[86,17], 2:[69,17], 3:[52,17], 4:[17,37], 5:[17,51], 6:[17,65], 7:
 Object.keys(POS).forEach(function(n){
   var b = document.createElement('button'); b.className='seat'; b.textContent=n;
   b.style.left=POS[n][0]+'%'; b.style.top=POS[n][1]+'%';
-  b.onclick=function(){ seat=+n; sessionStorage.setItem('omni_seat', n); setChip(); show('menu'); };
+  b.onclick=function(){ var i=picked.indexOf(n); if(i<0) picked.push(n); else picked.splice(i,1); paintSeats(); };
   $('map').appendChild(b);
 });
+function paintSeats(){
+  picked.sort(function(a,b){ return a-b; });
+  document.querySelectorAll('.seat').forEach(function(b){ b.classList.toggle('sel', picked.indexOf(b.textContent)>=0); });
+  var g=$('seatgo'); g.disabled=!picked.length; g.textContent = picked.length ? '席 '+picked.join('・')+' で決定' : '席を選んでください';
+}
+$('seatgo').onclick=function(){ seat=picked.join('・'); sessionStorage.setItem('omni_seat', seat); setChip(); show('menu'); };
 function setChip(){ var c=$('seat-chip'); c.style.display = seat ? 'block':'none'; c.textContent = '席 ' + seat + '  変更'; }
-$('seat-chip').onclick=function(){ show('seat'); document.querySelectorAll('.seat').forEach(function(b){ b.classList.toggle('sel', +b.textContent===seat); }); };
+$('seat-chip').onclick=function(){ picked = seat ? seat.split('・') : []; paintSeats(); show('seat'); };
 
 // ---- メニュー ----
 C.loadMenu().then(function(d){
   MENU = d.menu.filter(function(g){ return g.type !== 'top'; }); IMAGES = d.images;
-  buildTabs(); renderList(MENU[0].id);
+  buildTabs(); paintSeats();
   setChip(); show(seat ? 'menu' : 'seat');
 }).catch(function(e){ $('loading').innerHTML='<div class="center">メニューを読み込めませんでした。<br>店主にお声がけください。</div>'; console.error(e); });
 
 function buildTabs(){
-  $('tabs').innerHTML='';
+  $('genres').innerHTML='';
   MENU.forEach(function(g){
-    var b=document.createElement('button'); b.textContent=(g.icon||'')+' '+g.name; b.dataset.id=g.id;
-    b.onclick=function(){ renderList(g.id); }; $('tabs').appendChild(b);
+    var its = g.subs ? g.subs.reduce(function(a,s){ return a.concat(s.items||[]); },[]) : (g.items||[]);
+    var n = its.filter(function(it){ return typeof it.price==='number' && !C.isSold(it.name); }).length;
+    if (!n) return;
+    var b=document.createElement('button'); b.innerHTML='<span class="ic">'+(g.icon||'')+'</span><span class="gn">'+g.name+'</span><span class="gc">'+n+'品</span>';
+    b.onclick=function(){ renderList(g.id); $('gl').style.display='none'; $('gv').style.display='block'; window.scrollTo(0,0); }; $('genres').appendChild(b);
   });
 }
+function genreList(){ $('gv').style.display='none'; $('gl').style.display='block'; window.scrollTo(0,0); }
+$('back').onclick = genreList;
 function itemKey(gid, it, i){ return gid+'|'+i+'|'+C.cleanName(it.name)+'|'+(it.unit||''); }
 function renderList(gid){
-  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.id===gid); if(b.dataset.id===gid) b.scrollIntoView({inline:'center',block:'nearest'}); });
   var g = MENU.find(function(x){ return x.id===gid; });
+  $('gtitle').textContent = (g.icon||'')+' '+g.name;
   var groups = g.subs ? g.subs : [{ name:'', items:g.items||[] }];
   var h='', n=0;
   groups.forEach(function(s){
@@ -240,7 +262,7 @@ function renderHist(){
   var h = JSON.parse(sessionStorage.getItem('omni_hist')||'[]').filter(function(o){ return o.seat===seat; }).reverse();
   $('hist').innerHTML = h.map(function(o){ return '<div class="when">'+o.t+'</div>'+o.items.map(function(i){ return i.name+(i.style?'（'+i.style+'）':'')+' ×'+i.qty; }).join('<br>'); }).join('') || '—';
 }
-$('more').onclick = function(){ show('menu'); renderList($('list').dataset.gid); };
+$('more').onclick = function(){ show('menu'); genreList(); };
 function openSheet(id){ $('veil').classList.add('on'); $(id).classList.add('on'); }
 function closeSheets(){ $('veil').classList.remove('on'); document.querySelectorAll('.sheet').forEach(function(s){ s.classList.remove('on'); }); }
 $('veil').onclick = closeSheets;
