@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- omnivore self-order prototype 2026-12-15a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ご注文 | Social Parlor omnivore</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#FF2E8B;--pink-dim:#C4006A;--pink-bg:#FFF0F7;--off:#FFF8FC;--text:#1A0010;--muted:#8C4D72;--border:rgba(255,46,139,.18)}
+html,body{background:var(--off);color:var(--text);font-family:'DM Sans','Noto Sans JP',sans-serif;font-weight:400;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;-webkit-appearance:none;appearance:none;border:0;background:none;color:inherit;cursor:pointer}
+header{background:var(--pink);color:#fff;padding:14px 18px calc(14px);padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+header .brand{font-size:17px;font-weight:500}header .brand i{font-weight:300}
+#seat-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:#fff;display:none}
+.demo{background:#1A0010;color:#fff;font-size:12px;text-align:center;padding:6px 10px}
+.screen{display:none}.screen.on{display:block}
+/* seat */
+#seat h1,#done h1{font-size:20px;font-weight:700;text-align:center;margin:22px 16px 6px}
+#seat p.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.map{position:relative;width:min(88vw,360px);aspect-ratio:3/4;margin:10px auto 24px}
+.bar{position:absolute;background:#E9D6C2;border:2px solid #B8977A;border-radius:6px}
+.bar.h{left:34%;top:30%;width:62%;height:12%}
+.bar.v{left:34%;top:30%;width:13%;height:68%}
+.inside{position:absolute;left:52%;top:52%;color:#B8977A;font-size:12px;line-height:1.5}
+.seat{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2.5px solid var(--pink);color:var(--pink);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(255,46,139,.15)}
+.seat.sel,.seat:active{background:var(--pink);color:#fff}
+/* menu */
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;padding:8px 14px;border-radius:999px;background:var(--pink-bg);color:var(--pink-dim);font-size:14px;font-weight:500;white-space:nowrap}
+#tabs button.on{background:var(--pink);color:#fff}
+#list{padding:4px 12px 120px}
+.subh{font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 6px;letter-spacing:.04em}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;margin:8px 0}
+.item img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex:none;background:var(--pink-bg)}
+.item .t{flex:1;min-width:0}.item .n{font-size:15px;font-weight:500;line-height:1.35}
+.item .p{font-size:14px;color:var(--pink-dim);font-weight:700;margin-top:3px}.item .p small{color:var(--muted);font-weight:400;font-size:11px;margin-left:4px}
+.item .add{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font-size:26px;line-height:1}
+.item.sold{opacity:.45}.item.sold .add{background:#ccc;font-size:11px}
+.item .cnt{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+/* cart bar */
+#cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--text);color:#fff;border-radius:16px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#cartbar.on{display:flex}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(26,0,16,.45);z-index:40;display:none}
+.veil.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:50;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;transform:translateY(105%);transition:transform .22s}
+.sheet.on{transform:none}
+.sheet h2{font-size:18px;font-weight:700;margin-bottom:4px}.sheet .hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:14px;border:1.5px solid var(--border);border-radius:12px;margin:8px 0;font-size:15px}
+.opt b{float:right;color:var(--pink-dim)}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.line .t{flex:1;font-size:14px;line-height:1.4}.line .t small{display:block;color:var(--muted);font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pink);color:var(--pink);font-size:18px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+textarea{width:100%;margin-top:12px;border:1.5px solid var(--border);border-radius:12px;padding:10px;font:inherit;font-size:15px;min-height:64px}
+.total{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin:14px 0 4px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.big{display:block;width:100%;background:var(--pink);color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700;margin-top:14px}
+.big:disabled{opacity:.5}.ghost{display:block;width:100%;padding:12px;margin-top:8px;color:var(--muted);font-size:14px}
+/* done */
+#done .box{background:#fff;border:1px solid var(--border);border-radius:16px;margin:16px;padding:16px}
+#done .ok{font-size:56px;text-align:center;margin-top:28px}
+#done p{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin:0 18px}
+.hist{font-size:14px;line-height:1.7}.hist .when{font-size:12px;color:var(--muted);margin-top:8px}
+#err{position:fixed;left:16px;right:16px;top:40%;background:#1A0010;color:#fff;border-radius:14px;padding:16px;text-align:center;z-index:60;display:none;font-size:14px;line-height:1.6}
+.center{text-align:center;padding:60px 20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">Social Parlor <i>omnivore</i></div><button id="seat-chip"></button></header>
+<div id="demo" class="demo" style="display:none">試作（デモモード）：注文はこの端末の中だけに保存されます</div>
+
+<section id="loading" class="screen on"><div class="center">メニューを読み込み中…</div></section>
+<section id="blocked" class="screen"><div class="center">お手数ですが、お席にあるQRコードから<br>もう一度開いてください。</div></section>
+
+<section id="seat" class="screen">
+  <h1>お座りの席をタップしてください</h1>
+  <p class="sub">Tap your seat number</p>
+  <div class="map" id="map">
+    <div class="bar h"></div><div class="bar v"></div>
+    <div class="inside">カウンター内<br>（店主）</div>
+  </div>
+</section>
+
+<section id="menu" class="screen">
+  <nav id="tabs"></nav>
+  <div id="list"></div>
+</section>
+
+<section id="done" class="screen">
+  <div class="ok">🍻</div>
+  <h1>ご注文を受け付けました</h1>
+  <p>店主が確認してお作りします。<br>お会計は最後にまとめてどうぞ。</p>
+  <div class="box"><div style="font-weight:700;margin-bottom:4px">この席のご注文履歴</div><div id="hist" class="hist"></div></div>
+  <div style="padding:0 16px 40px"><button class="big" id="more">追加で注文する</button></div>
+</section>
+
+<button id="cartbar"><span id="cb-l"></span><span>確認する ›</span></button>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="opt-sheet"></div>
+<div class="sheet" id="cart-sheet"></div>
+<div id="err"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+var C = window.OMNI_ORDER;
+var qs = new URLSearchParams(location.search);
+if (qs.get('k')) sessionStorage.setItem('omni_k', qs.get('k'));
+var KEY = sessionStorage.getItem('omni_k') || '';
+var seat = parseInt(qs.get('s') || sessionStorage.getItem('omni_seat') || '0', 10) || 0;
+var cart = []; // {key,name,unit,price,qty,style,stylePrice}
+var MENU, IMAGES, flat = {};
+var $ = function(id){ return document.getElementById(id); };
+function yen(n){ return '¥' + n.toLocaleString(); }
+function show(id){ ['loading','blocked','seat','menu','done'].forEach(function(s){ $(s).classList.toggle('on', s===id); }); window.scrollTo(0,0); renderBar(); }
+function toast(msg){ var e=$('err'); e.innerHTML=msg; e.style.display='block'; setTimeout(function(){ e.style.display='none'; }, 3200); }
+
+if (C.demo) $('demo').style.display = 'block';
+if (!C.demo && !KEY) { show('blocked'); return; }
+
+// ---- 席 ----
+var POS = { 1:[86,17], 2:[69,17], 3:[52,17], 4:[17,37], 5:[17,51], 6:[17,65], 7:[17,79], 8:[17,93] };
+Object.keys(POS).forEach(function(n){
+  var b = document.createElement('button'); b.className='seat'; b.textContent=n;
+  b.style.left=POS[n][0]+'%'; b.style.top=POS[n][1]+'%';
+  b.onclick=function(){ seat=+n; sessionStorage.setItem('omni_seat', n); setChip(); show('menu'); };
+  $('map').appendChild(b);
+});
+function setChip(){ var c=$('seat-chip'); c.style.display = seat ? 'block':'none'; c.textContent = '席 ' + seat + '  変更'; }
+$('seat-chip').onclick=function(){ show('seat'); document.querySelectorAll('.seat').forEach(function(b){ b.classList.toggle('sel', +b.textContent===seat); }); };
+
+// ---- メニュー ----
+C.loadMenu().then(function(d){
+  MENU = d.menu.filter(function(g){ return g.type !== 'top'; }); IMAGES = d.images;
+  buildTabs(); renderList(MENU[0].id);
+  setChip(); show(seat ? 'menu' : 'seat');
+}).catch(function(e){ $('loading').innerHTML='<div class="center">メニューを読み込めませんでした。<br>店主にお声がけください。</div>'; console.error(e); });
+
+function buildTabs(){
+  $('tabs').innerHTML='';
+  MENU.forEach(function(g){
+    var b=document.createElement('button'); b.textContent=(g.icon||'')+' '+g.name; b.dataset.id=g.id;
+    b.onclick=function(){ renderList(g.id); }; $('tabs').appendChild(b);
+  });
+}
+function itemKey(gid, it, i){ return gid+'|'+i+'|'+C.cleanName(it.name)+'|'+(it.unit||''); }
+function renderList(gid){
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.id===gid); if(b.dataset.id===gid) b.scrollIntoView({inline:'center',block:'nearest'}); });
+  var g = MENU.find(function(x){ return x.id===gid; });
+  var groups = g.subs ? g.subs : [{ name:'', items:g.items||[] }];
+  var h='', n=0;
+  groups.forEach(function(s){
+    if (!s.items || !s.items.length) return;
+    if (s.name) h += '<div class="subh">'+s.name+'</div>';
+    s.items.forEach(function(it){
+      if (typeof it.price !== 'number') return;
+      var k = itemKey(gid, it, n++); flat[k]=it;
+      var sold = C.isSold(it.name), img = IMAGES[it.img] ? '../'+IMAGES[it.img] : '';
+      var inCart = cart.filter(function(c){ return c.key===k; }).reduce(function(a,c){ return a+c.qty; },0);
+      h += '<div class="item'+(sold?' sold':'')+'">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<img alt="">')+
+        '<div class="t"><div class="n">'+C.cleanName(it.name)+(inCart?'<span class="cnt">×'+inCart+'</span>':'')+'</div>'+
+        '<div class="p">'+yen(it.price)+'<small>税込 / '+(it.unit||'1杯')+(it.addon?'・割り物+¥100':'')+'</small></div></div>'+
+        (sold?'<button class="add" disabled>欠品</button>':'<button class="add" data-k="'+encodeURIComponent(k)+'">＋</button>')+'</div>';
+    });
+  });
+  $('list').innerHTML = h || '<div class="center">ただいま注文できる品がありません</div>';
+  $('list').querySelectorAll('.add[data-k]').forEach(function(b){ b.onclick=function(){ pick(decodeURIComponent(b.dataset.k), gid); }; });
+  $('list').dataset.gid = gid;
+}
+function pick(k, gid){
+  var it = flat[k];
+  if (!it.addon) { add(k, it, null); return; }
+  var h = '<h2>'+C.cleanName(it.name)+'</h2><div class="hint">飲み方を選んでください</div>';
+  C.STYLES.forEach(function(s,i){ h += '<button class="opt" data-i="'+i+'">'+s.ja+(s.price?'<b>+'+yen(s.price)+'</b>':'')+'</button>'; });
+  h += '<button class="ghost" id="opt-x">やめる</button>';
+  $('opt-sheet').innerHTML = h; openSheet('opt-sheet');
+  $('opt-sheet').querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ add(k, it, C.STYLES[+b.dataset.i]); closeSheets(); }; });
+  $('opt-x').onclick = closeSheets;
+}
+function add(k, it, st){
+  var ck = k + '|' + (st?st.id:'');
+  var c = cart.find(function(x){ return x.ck===ck; });
+  if (c) c.qty++; else cart.push({ ck:ck, key:k, name:C.cleanName(it.name), unit:it.unit||'', price:it.price, qty:1, style:st?st.ja:'', stylePrice:st?st.price:0 });
+  renderList($('list').dataset.gid); renderBar();
+}
+function count(){ return cart.reduce(function(a,c){ return a+c.qty; },0); }
+function sum(){ return cart.reduce(function(a,c){ return a+(c.price+c.stylePrice)*c.qty; },0); }
+function renderBar(){
+  var on = $('menu').classList.contains('on') && count()>0;
+  $('cartbar').classList.toggle('on', on); $('cb-l').textContent = '🛒 '+count()+'点  '+yen(sum());
+}
+$('cartbar').onclick = renderCart;
+
+function renderCart(){
+  var h = '<h2>ご注文内容の確認</h2><div class="hint">席 '+seat+'</div>';
+  cart.forEach(function(c,i){
+    h += '<div class="line"><div class="t">'+c.name+'<small>'+(c.unit||'')+(c.style?'・'+c.style:'')+'　'+yen(c.price+c.stylePrice)+'</small></div>'+
+      '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span><button data-d="1" data-i="'+i+'">＋</button></div></div>';
+  });
+  h += '<textarea id="memo" placeholder="ご要望があれば（例：氷少なめ、マスタードあり、割り物はトニックで など）"></textarea>';
+  h += '<div class="total"><span>合計（税込）</span><span>'+yen(sum())+'</span></div>';
+  h += '<div class="note">お会計は最後にまとめて店主が確認します。量や銘柄で価格が変わる品は店主から一声かけます。</div>';
+  h += '<button class="big" id="send">この内容で注文する</button><button class="ghost" id="cart-x">メニューに戻る</button>';
+  var memo = $('memo') ? $('memo').value : '';
+  $('cart-sheet').innerHTML = h; $('memo').value = memo; openSheet('cart-sheet');
+  $('cart-sheet').querySelectorAll('.qty button').forEach(function(b){ b.onclick=function(){
+    var c=cart[+b.dataset.i]; c.qty+= +b.dataset.d; if(c.qty>10) c.qty=10;
+    if(c.qty<=0) cart.splice(+b.dataset.i,1);
+    renderList($('list').dataset.gid); renderBar();
+    if(!cart.length){ closeSheets(); return; } renderCart();
+  }; });
+  $('cart-x').onclick = closeSheets;
+  $('send').onclick = send;
+}
+function send(){
+  if (!seat) { closeSheets(); show('seat'); return; }
+  if (count() > 30) { toast('一度に注文できるのは30点までです'); return; }
+  var btn=$('send'); btn.disabled=true; btn.textContent='送信中…';
+  var items = cart.map(function(c){ return { name:c.name, unit:c.unit, style:c.style, price:c.price+c.stylePrice, qty:c.qty }; });
+  var memo = ($('memo').value||'').slice(0,200);
+  C.sendOrder({ k:KEY, seat:seat, items:items, memo:memo }).then(function(r){
+    if (!r || !r.ok) throw new Error((r&&r.error)||'error');
+    var h = JSON.parse(sessionStorage.getItem('omni_hist')||'[]');
+    h.push({ t:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}), seat:seat, items:items, memo:memo });
+    sessionStorage.setItem('omni_hist', JSON.stringify(h));
+    cart=[]; closeSheets(); renderHist(); show('done');
+  }).catch(function(e){
+    btn.disabled=false; btn.textContent='この内容で注文する';
+    var m = String(e.message||e);
+    toast(m==='busy' ? '少し時間をおいてもう一度お試しください' : m==='key' ? 'お席のQRコードから開き直してください' : m==='closed' ? 'ただいまセルフ注文を受け付けていません。店主にお声がけください' : '送信できませんでした。店主にお声がけください');
+  });
+}
+function renderHist(){
+  var h = JSON.parse(sessionStorage.getItem('omni_hist')||'[]').filter(function(o){ return o.seat===seat; }).reverse();
+  $('hist').innerHTML = h.map(function(o){ return '<div class="when">'+o.t+'</div>'+o.items.map(function(i){ return i.name+(i.style?'（'+i.style+'）':'')+' ×'+i.qty; }).join('<br>'); }).join('') || '—';
+}
+$('more').onclick = function(){ show('menu'); renderList($('list').dataset.gid); };
+function openSheet(id){ $('veil').classList.add('on'); $(id).classList.add('on'); }
+function closeSheets(){ $('veil').classList.remove('on'); document.querySelectorAll('.sheet').forEach(function(s){ s.classList.remove('on'); }); }
+$('veil').onclick = closeSheets;
+})();
+</script>
+</body>
+</html>
