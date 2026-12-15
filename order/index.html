@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>ご注文 | Social Parlor omnivore</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--pink:#FF2E8B;--pink-dim:#C4006A;--pink-bg:#FFF0F7;--off:#FFF8FC;--text:#1A0010;--muted:#8C4D72;--border:rgba(255,46,139,.18)}
@@ -18,13 +18,22 @@ header .brand{font-size:17px;font-weight:500}header .brand i{font-weight:300}
 .demo{background:#1A0010;color:#fff;font-size:12px;text-align:center;padding:6px 10px}
 .screen{display:none}.screen.on{display:block}
 /* seat */
-#seat{padding-top:20px;background:radial-gradient(ellipse at 50% 30%,#3a2a22 0%,#1b1310 70%);min-height:calc(100vh - 56px);color:#f3e6d8;padding-bottom:20px}
-#seat h1{color:#fff;margin-top:0!important}
+#seat{padding-top:14px;padding-bottom:96px!important;background:radial-gradient(ellipse at 50% 18%,#4a2a2c 0%,#1d1210 55%,#120b0a 100%);min-height:calc(100vh - 56px);color:#f3e6d8;padding-bottom:20px}
+#seat h1{color:#fff;margin-top:0!important;font-size:18px!important;font-weight:500!important;letter-spacing:.04em}
+.wel{text-align:center;margin-bottom:6px}.wel span{display:block;font-size:10px;letter-spacing:.42em;color:#c9a27a}
+.wel em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:30px;color:#fff;line-height:1.1;text-shadow:0 0 18px rgba(255,46,139,.75),0 0 4px rgba(255,107,181,.9)}
+@media (max-height:700px){.wel{display:none}.map svg{max-height:calc(100dvh - 270px)!important;min-height:260px!important}}
+@keyframes pulse{0%,100%{opacity:.0;r:23px}50%{opacity:.55;r:27px}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.8)}to{opacity:1;transform:none}}
+.stool{animation:drop .5s both;transform-box:fill-box;transform-origin:center}
+.stool .hint{animation:pulse 2.4s infinite}.stool.sel .hint{display:none}
+.stool .chk{opacity:0;transition:opacity .2s}.stool.sel .chk{opacity:1}
+.stool:active .top{filter:brightness(1.15)}
 #seat p.sub{color:#c9b29c!important}
 #seat h1,#done h1{font-size:20px;font-weight:700;text-align:center;margin:22px 16px 6px}
 #seat p.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
-.map{width:min(92vw,380px);margin:6px auto 18px}.map svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));border-radius:18px}
-.stool{cursor:pointer}.stool .ring{transition:all .2s}.stool .num{font:700 17px 'DM Sans',sans-serif;fill:#3b2210;pointer-events:none}
+.map{width:min(92vw,380px);margin:6px auto 18px}.map svg{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 330px);min-height:300px;margin:0 auto;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));border-radius:18px}
+.stool{cursor:pointer}.stool .ring{transition:all .2s}.stool .num{font:700 18px 'DM Sans',sans-serif;fill:#4a2a10;pointer-events:none}
 .stool.sel .top{fill:url(#gSel)}.stool.sel .num{fill:#fff}.stool.sel .halo{opacity:1}
 .bar{position:absolute;background:#E9D6C2;border:2px solid #B8977A;border-radius:6px}
 .bar.h{left:34%;top:30%;width:62%;height:12%}
@@ -45,11 +54,21 @@ header .brand{font-size:17px;font-weight:500}header .brand i{font-weight:300}
 #back{background:var(--pink-bg);color:var(--pink-dim);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;flex:none}
 #gtitle{font-size:17px;font-weight:700}
 #gl-title{font-size:18px;font-weight:700;margin:18px 16px 0}
-#seatgo{box-shadow:0 6px 20px rgba(255,46,139,.35);display:block;width:min(88vw,360px);margin:0 auto 30px;background:var(--pink);color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700}
+#seatgo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 6px 20px rgba(255,46,139,.35);display:block;width:min(88vw,360px);margin:0 auto 30px;background:var(--pink);color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:700}
 #seatgo:disabled{opacity:1;background:#3a2c25;color:#a89080;box-shadow:none}
 .subh{font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 6px;letter-spacing:.04em}
 .item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;margin:8px 0}
-.item img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex:none;background:var(--pink-bg)}
+.item .pic{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:var(--pink-bg);cursor:pointer}
+.pic.emo,.dimg.emo{display:flex;align-items:center;justify-content:center;font-size:30px}
+.item .t{cursor:pointer}.item .more{font-size:11px;color:var(--pink);margin-top:2px}
+.ut{display:inline-block;background:var(--text);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.item.grp{margin:4px 0;border-left:4px solid var(--pink)}
+.dimg{width:100%;max-height:44vh;object-fit:contain;border-radius:14px;background:var(--pink-bg);margin-bottom:12px}.dimg.emo{height:160px;font-size:70px}
+.dprice{font-size:18px;font-weight:700;color:var(--pink-dim);margin:4px 0 10px}.dprice small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.ddesc{font-size:14px;line-height:1.8;color:#3a1a2c}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp{padding:14px 8px;border:1.5px solid var(--border);border-radius:12px;font-size:15px;font-weight:500}.tp small{display:block;color:var(--muted);font-size:11px}
+.tp.on{background:var(--pink);border-color:var(--pink);color:#fff}.tp.on small{color:#fff}
 .item .t{flex:1;min-width:0}.item .n{font-size:15px;font-weight:500;line-height:1.35}
 .item .p{font-size:14px;color:var(--pink-dim);font-weight:700;margin-top:3px}.item .p small{color:var(--muted);font-weight:400;font-size:11px;margin-left:4px}
 .item .add{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font-size:26px;line-height:1}
@@ -92,8 +111,9 @@ textarea{width:100%;margin-top:12px;border:1.5px solid var(--border);border-radi
 <section id="blocked" class="screen"><div class="center">お手数ですが、お席にあるQRコードから<br>もう一度開いてください。</div></section>
 
 <section id="seat" class="screen">
+  <div class="wel"><span>WELCOME TO</span><em>omnivore</em></div>
   <h1>お座りの席をタップしてください</h1>
-  <p class="sub">お連れ様とまとめて注文する場合は、皆さんの席を全部タップ<br>Tap your seat(s)</p>
+  <p class="sub">お連れ様とまとめて注文するときは、皆さんの席をぜんぶタップ</p>
   <div class="map" id="map"></div>
   <button id="seatgo" disabled>席を選んでください</button>
 </section>
@@ -138,44 +158,58 @@ if (C.demo) $('demo').style.display = 'block';
 if (!C.demo && !KEY) { show('blocked'); return; }
 
 // ---- 席 ----
-var POS = { 1:[256,74], 2:[204,74], 3:[152,74], 4:[56,150], 5:[56,206], 6:[56,262], 7:[56,318], 8:[56,374] };
+var POS = { 1:[262,96], 2:[206,96], 3:[150,96], 4:[56,170], 5:[56,228], 6:[56,286], 7:[56,344], 8:[56,402] };
 (function(){
-  var NS='http://www.w3.org/2000/svg';
-  var grain='';
-  for (var i=0;i<14;i++){ var y=116+i*3.4; grain+='<path d="M96 '+y+' C150 '+(y-2)+' 210 '+(y+2)+' 292 '+(y-1)+'" stroke="rgba(0,0,0,.16)" stroke-width="'+(i%3?0.6:1.1)+'" fill="none"/>'; }
-  for (var j=0;j<10;j++){ var x=99+j*4.6; grain+='<path d="M'+x+' 160 C'+(x-2)+' 240 '+(x+2)+' 330 '+(x-1)+' 410" stroke="rgba(0,0,0,.16)" stroke-width="'+(j%3?0.6:1.1)+'" fill="none"/>'; }
-  var svg = '<svg viewBox="0 0 300 440" xmlns="'+NS+'">'+
+  var NS='http://www.w3.org/2000/svg', i, grain='';
+  var L='M92 134 H304 V188 H146 V448 H92 Z';
+  for (i=0;i<15;i++){ var y=138+i*3.4; grain+='<path d="M94 '+y+' C150 '+(y-2.5)+' 220 '+(y+2.5)+' 302 '+(y-1)+'" stroke="rgba(20,6,0,'+(i%4===0?.34:.16)+')" stroke-width="'+(i%3?0.6:1.2)+'" fill="none"/>'; }
+  for (i=0;i<11;i++){ var x=96+i*4.8; grain+='<path d="M'+x+' 186 C'+(x-2.5)+' 260 '+(x+2.5)+' 360 '+(x-1)+' 446" stroke="rgba(20,6,0,'+(i%4===0?.34:.16)+')" stroke-width="'+(i%3?0.6:1.2)+'" fill="none"/>'; }
+  grain += '<ellipse cx="230" cy="160" rx="16" ry="5" fill="none" stroke="rgba(20,6,0,.28)"/><ellipse cx="230" cy="160" rx="8" ry="2.2" fill="none" stroke="rgba(20,6,0,.28)"/><ellipse cx="119" cy="330" rx="5" ry="18" fill="none" stroke="rgba(20,6,0,.28)"/><ellipse cx="119" cy="330" rx="2" ry="8" fill="none" stroke="rgba(20,6,0,.28)"/>';
+  var cols=['#3f7a4d','#b9762f','#e9e2cf','#7c2233','#2f5b86','#d9b24a','#5a3a7a','#c7d7d0'], bottles='';
+  for (i=0;i<17;i++){ bottles+='<rect x="'+(303+(i%2)*1)+'" y="'+(204+i*14)+'" width="9" height="9" rx="4.5" fill="'+cols[i%8]+'" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><circle cx="'+(306.5+(i%2))+'" cy="'+(207.5+i*14)+'" r="1.6" fill="rgba(255,255,255,.45)"/>'; }
+  var lights='', lp=[[150,160],[206,160],[262,160],[119,230],[119,300],[119,370],[119,430]];
+  lp.forEach(function(q){ lights+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="46" fill="url(#lamp)"/>'; });
+  var svg = '<svg viewBox="0 0 320 470" xmlns="'+NS+'">'+
    '<defs>'+
-    '<pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#4b4d52"/><rect x="1" y="1" width="20" height="20" rx="1.5" fill="#5a5c61"/></pattern>'+
-    '<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3f1c"/><stop offset=".5" stop-color="#5c2b12"/><stop offset="1" stop-color="#47200c"/></linearGradient>'+
-    '<radialGradient id="oak" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f0c387"/><stop offset=".7" stop-color="#d39a5c"/><stop offset="1" stop-color="#b47738"/></radialGradient>'+
-    '<radialGradient id="gSel" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff6bb5"/><stop offset="1" stop-color="#e0006f"/></radialGradient>'+
-    '<radialGradient id="glow"><stop offset="0" stop-color="rgba(255,46,139,.65)"/><stop offset="1" stop-color="rgba(255,46,139,0)"/></radialGradient>'+
-    '<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>'+
+    '<pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#2e3034"/><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="1.5" fill="#4d5055"/><rect x="1.2" y="1.2" width="21.6" height="10" rx="1.5" fill="rgba(255,255,255,.045)"/></pattern>'+
+    '<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4a22"/><stop offset=".45" stop-color="#6a3316"/><stop offset="1" stop-color="#4a220d"/></linearGradient>'+
+    '<radialGradient id="oak" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f6d09a"/><stop offset=".65" stop-color="#d9a060"/><stop offset="1" stop-color="#a96d30"/></radialGradient>'+
+    '<radialGradient id="gSel" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff8cc6"/><stop offset=".6" stop-color="#ff2e8b"/><stop offset="1" stop-color="#c4006a"/></radialGradient>'+
+    '<radialGradient id="glow"><stop offset="0" stop-color="rgba(255,46,139,.75)"/><stop offset="1" stop-color="rgba(255,46,139,0)"/></radialGradient>'+
+    '<radialGradient id="lamp"><stop offset="0" stop-color="rgba(255,214,150,.34)"/><stop offset="1" stop-color="rgba(255,214,150,0)"/></radialGradient>'+
+    '<radialGradient id="vig" cx=".45" cy=".5" r=".75"><stop offset=".45" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.62)"/></radialGradient>'+
+    '<linearGradient id="shelf" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,190,110,.55)"/><stop offset="1" stop-color="rgba(255,190,110,0)"/></linearGradient>'+
+    '<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".55"/></filter>'+
+    '<filter id="neon" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+    '<clipPath id="clipL"><path d="'+L+'"/></clipPath><clipPath id="room"><rect width="320" height="470" rx="20"/></clipPath>'+
    '</defs>'+
-   '<rect width="300" height="440" fill="url(#tile)"/>'+
-   '<rect x="150" y="162" width="150" height="278" fill="#2b2522"/>'+
-   '<rect x="286" y="176" width="14" height="250" fill="#3a2a1f"/>'+
-   [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(function(k){ return '<rect x="'+(288+(k%2)*5)+'" y="'+(182+k*15)+'" width="4" height="11" rx="1.5" fill="'+['#2f5d3a','#8a5a2b','#d9d2c0','#6b1f2a'][k%4]+'"/>'; }).join('')+
-   '<text x="218" y="300" text-anchor="middle" font-size="11" fill="#8f7a6a" letter-spacing="2" font-family="DM Sans,sans-serif">BAR</text>'+
-   '<text x="218" y="316" text-anchor="middle" font-size="10" fill="#8f7a6a" font-family="Noto Sans JP,sans-serif">店主</text>'+
-   '<path d="M96 112 H294 V162 H146 V412 H96 Z" fill="url(#wood)" filter="url(#sh)"/>'+
-   '<g clip-path="none">'+grain+'</g>'+
-   '<path d="M96 112 H294 V162 H146 V412 H96 Z" fill="none" stroke="#2c1307" stroke-width="2"/>'+
-   '<rect x="6" y="424" width="84" height="12" fill="#c8102e" rx="2"/>'+
-   '<path d="M34 424 V436 M62 424 V436" stroke="#8d0a20" stroke-width="1.5"/>'+
-   '<text x="48" y="418" text-anchor="middle" font-size="10" fill="#e8d5c4" font-family="Noto Sans JP,sans-serif">入口</text>';
-  Object.keys(POS).forEach(function(n){
+   '<g clip-path="url(#room)">'+
+   '<rect width="320" height="470" fill="url(#tile)"/>'+
+   '<rect x="146" y="188" width="174" height="282" fill="#1c1513"/>'+
+   '<rect x="296" y="194" width="24" height="262" fill="#2a1a10"/><rect x="270" y="194" width="30" height="262" fill="url(#shelf)" transform="translate(566 0) scale(-1 1)" opacity=".5"/>'+bottles+
+   '<text x="222" y="318" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="25" fill="#ff5fae" filter="url(#neon)">omnivore</text>'+
+   '<text x="222" y="340" text-anchor="middle" font-size="8.5" fill="#9c8676" letter-spacing="3.2" font-family="DM Sans,sans-serif">SOCIAL PARLOR</text>'+
+   '<path d="'+L+'" fill="#1a0b04" transform="translate(0 7)" filter="url(#sh)"/>'+
+   '<path d="'+L+'" fill="url(#wood)"/>'+
+   '<g clip-path="url(#clipL)">'+grain+lights+'<path d="M92 135.5 H304" stroke="rgba(255,220,180,.35)" stroke-width="1.5"/><path d="M93.5 134 V448" stroke="rgba(255,220,180,.25)" stroke-width="1.5"/></g>'+
+   '<path d="'+L+'" fill="none" stroke="#241006" stroke-width="1.6"/>'+
+   '<rect x="6" y="452" width="80" height="18" fill="#c8102e"/><path d="M26 452 V470 M46 452 V470 M66 452 V470" stroke="#7d0a1d" stroke-width="1.4"/>'+
+   '<text x="46" y="446" text-anchor="middle" font-size="9" fill="#e8d5c4" letter-spacing="2" font-family="Noto Sans JP,sans-serif">入口 ENTRANCE</text>'+
+   '<rect width="320" height="470" fill="url(#vig)" pointer-events="none"/>';
+  Object.keys(POS).forEach(function(n, idx){
     var x=POS[n][0], y=POS[n][1];
-    svg += '<g class="stool" data-n="'+n+'">'+
-      '<circle class="halo" cx="'+x+'" cy="'+y+'" r="34" fill="url(#glow)" opacity="0" style="transition:opacity .2s"/>'+
-      '<circle cx="'+x+'" cy="'+(y+3)+'" r="23" fill="none" stroke="#0d0d0d" stroke-width="2.2"/>'+
-      '<circle class="top" cx="'+x+'" cy="'+y+'" r="19" fill="url(#oak)" filter="url(#sh)"/>'+
-      '<circle cx="'+x+'" cy="'+y+'" r="14" fill="none" stroke="rgba(120,70,20,.25)" stroke-width="1"/>'+
-      '<text class="num" x="'+x+'" y="'+(y+6)+'" text-anchor="middle">'+n+'</text>'+
-      '<circle cx="'+x+'" cy="'+y+'" r="26" fill="transparent"/></g>';
+    svg += '<g class="stool" data-n="'+n+'" style="animation-delay:'+(idx*70)+'ms">'+
+      '<circle class="halo" cx="'+x+'" cy="'+y+'" r="38" fill="url(#glow)" opacity="0" style="transition:opacity .25s"/>'+
+      '<ellipse cx="'+(x+2)+'" cy="'+(y+7)+'" rx="22" ry="20" fill="rgba(0,0,0,.4)"/>'+
+      '<circle cx="'+x+'" cy="'+(y+3)+'" r="24" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>'+
+      '<circle class="hint" cx="'+x+'" cy="'+y+'" r="23" fill="none" stroke="#ff6bb5" stroke-width="1.5" style="animation-delay:'+(idx*180)+'ms"/>'+
+      '<circle class="top" cx="'+x+'" cy="'+y+'" r="20" fill="url(#oak)" filter="url(#sh)"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke="rgba(110,60,15,.22)" stroke-width="1"/><circle cx="'+x+'" cy="'+y+'" r="9.5" fill="none" stroke="rgba(110,60,15,.16)" stroke-width="1"/>'+
+      '<text class="num" x="'+x+'" y="'+(y+6.5)+'" text-anchor="middle">'+n+'</text>'+
+      '<g class="chk"><circle cx="'+(x+16)+'" cy="'+(y-16)+'" r="8" fill="#fff"/><path d="M'+(x+12)+' '+(y-16)+' l3 3 l5 -6" stroke="#e0006f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="28" fill="transparent"/></g>';
   });
-  $('map').innerHTML = svg + '</svg>';
+  $('map').innerHTML = svg + '</g></svg>';
   $('map').querySelectorAll('.stool').forEach(function(g){ g.addEventListener('click', function(){
     var n=g.dataset.n, i=picked.indexOf(n); if(i<0) picked.push(n); else picked.splice(i,1); paintSeats(); }); });
 })();
@@ -208,31 +242,61 @@ function buildTabs(){
 function genreList(){ $('gv').style.display='none'; $('gl').style.display='block'; window.scrollTo(0,0); }
 $('back').onclick = genreList;
 function itemKey(gid, it, i){ return gid+'|'+i+'|'+C.cleanName(it.name)+'|'+(it.unit||''); }
+function unitTag(u){ return (u||'').replace(/ピース以上/,'P〜').replace(/ピース/,'P'); }
 function renderList(gid){
   var g = MENU.find(function(x){ return x.id===gid; });
   $('gtitle').textContent = (g.icon||'')+' '+g.name;
-  var groups = g.subs ? g.subs : [{ name:'', items:g.items||[] }];
+  var groups = g.subs ? g.subs : [{ id:gid, name:'', items:g.items||[] }];
   var h='', n=0;
   groups.forEach(function(s){
     if (!s.items || !s.items.length) return;
+    // 元の並び順でキーを振ってから、同名（タコス1P/2P/3Pなど）をひとまとめにして安い順に並べる
+    var rows = [];
+    s.items.forEach(function(it){ if (typeof it.price === 'number') rows.push({ it:it, k:itemKey(gid, it, n++), sub:s.id }); });
+    if (gid==='food') {
+      var last = null; rows.forEach(function(r){ if (C.cleanName(r.it.name)==='カンペチャーノタコス') last = r; });
+      if (last) { var t4 = Object.assign({}, last.it, { unit:'4ピース以上', price:C.TACO4.base, tacoMulti:true }); rows.push({ it:t4, k:itemKey(gid, t4, n++), sub:s.id }); }
+    }
+    var clusters = {}, order = [];
+    rows.forEach(function(r){ var nm=C.cleanName(r.it.name); if(!clusters[nm]){ clusters[nm]=[]; order.push(nm); } clusters[nm].push(r); });
+    order.sort(function(x,y){ var px=Math.min.apply(null, clusters[x].map(function(r){ return r.it.price; })), py=Math.min.apply(null, clusters[y].map(function(r){ return r.it.price; })); return px-py; });
     if (s.name) h += '<div class="subh">'+s.name+'</div>';
-    s.items.forEach(function(it){
-      if (typeof it.price !== 'number') return;
-      var k = itemKey(gid, it, n++); flat[k]=it;
-      var sold = C.isSold(it.name), img = IMAGES[it.img] ? '../'+IMAGES[it.img] : '';
-      var inCart = cart.filter(function(c){ return c.key===k; }).reduce(function(a,c){ return a+c.qty; },0);
-      h += '<div class="item'+(sold?' sold':'')+'">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<img alt="">')+
-        '<div class="t"><div class="n">'+C.cleanName(it.name)+(inCart?'<span class="cnt">×'+inCart+'</span>':'')+'</div>'+
-        '<div class="p">'+yen(it.price)+'<small>税込 / '+(it.unit||'1杯')+(it.addon?'・割り物+¥100':'')+'</small></div></div>'+
-        (sold?'<button class="add" disabled>欠品</button>':'<button class="add" data-k="'+encodeURIComponent(k)+'">＋</button>')+'</div>';
+    order.forEach(function(nm){
+      var cl = clusters[nm].sort(function(x,y){ return x.it.price-y.it.price; }), multi = cl.length>1;
+      cl.forEach(function(r){
+        var it=r.it, k=r.k; flat[k]=it; it._sub=r.sub;
+        var sold = C.isSold(it.name), img = IMAGES[it.img] ? '../'+IMAGES[it.img] : '';
+        var inCart = cart.filter(function(c){ return c.key===k; }).reduce(function(a,c){ return a+c.qty; },0);
+        h += '<div class="item'+(sold?' sold':'')+(multi?' grp':'')+'" data-k="'+encodeURIComponent(k)+'">'+(img?'<img class="pic" loading="lazy" src="'+img+'" alt="">':'<div class="pic emo">'+(it.emoji||'🍽️')+'</div>')+
+          '<div class="t"><div class="n">'+(multi?'<span class="ut">'+unitTag(it.unit)+'</span>':'')+nm+(inCart?'<span class="cnt">×'+inCart+'</span>':'')+'</div>'+
+          '<div class="p">'+(it.tacoMulti?yen(it.price)+'〜':yen(it.price))+'<small>税込 / '+(it.unit||'1杯')+(it.addon?'・割り物+¥100':'')+'</small></div><div class="more">説明を見る ›</div></div>'+
+          (sold?'<button class="add" disabled>欠品</button>':'<button class="add">＋</button>')+'</div>';
+      });
     });
   });
   $('list').innerHTML = h || '<div class="center">ただいま注文できる品がありません</div>';
-  $('list').querySelectorAll('.add[data-k]').forEach(function(b){ b.onclick=function(){ pick(decodeURIComponent(b.dataset.k), gid); }; });
+  $('list').querySelectorAll('.item').forEach(function(el){
+    var k = decodeURIComponent(el.dataset.k);
+    var b = el.querySelector('.add:not([disabled])'); if (b) b.onclick=function(e){ e.stopPropagation(); pick(k); };
+    el.querySelector('.pic').onclick = el.querySelector('.t').onclick = function(){ detail(k); };
+  });
   $('list').dataset.gid = gid;
 }
-function pick(k, gid){
+function detail(k){
+  var it = flat[k], img = IMAGES[it.img] ? '../'+IMAGES[it.img] : '', sold = C.isSold(it.name);
+  var h = (img?'<img class="dimg" src="'+img+'" alt="">':'<div class="dimg emo">'+(it.emoji||'🍽️')+'</div>')+
+    '<h2>'+C.cleanName(it.name)+'</h2><div class="dprice">'+yen(it.price)+(it.tacoMulti?'〜':'')+'<small>税込 / '+(it.unit||'1杯')+(it.addon?'・割り物+¥100':'')+'</small></div>'+
+    '<div class="ddesc">'+(it.desc||'')+'</div>'+
+    (sold?'<button class="big" disabled>欠品中</button>':'<button class="big" id="d-add">カートに入れる</button>')+'<button class="ghost" id="d-x">閉じる</button>';
+  $('opt-sheet').innerHTML = h; openSheet('opt-sheet');
+  if ($('d-add')) $('d-add').onclick = function(){ closeSheets(); setTimeout(function(){ pick(k); }, 230); };
+  $('d-x').onclick = closeSheets;
+}
+function findItem(name){ var f=null; MENU.forEach(function(g){ (g.subs||[{items:g.items||[]}]).forEach(function(s){ (s.items||[]).forEach(function(it){ if(C.cleanName(it.name)===name) f=it; }); }); }); return f; }
+function pick(k){
   var it = flat[k];
+  if (it.tacoMulti) return pickTaco(k, it);
+  if (it._sub === 'ramen-noodles') return pickRamen(k, it);
   if (!it.addon) { add(k, it, null); return; }
   var h = '<h2>'+C.cleanName(it.name)+'</h2><div class="hint">飲み方を選んでください</div>';
   C.STYLES.forEach(function(s,i){ h += '<button class="opt" data-i="'+i+'">'+s.ja+(s.price?'<b>+'+yen(s.price)+'</b>':'')+'</button>'; });
@@ -240,6 +304,40 @@ function pick(k, gid){
   $('opt-sheet').innerHTML = h; openSheet('opt-sheet');
   $('opt-sheet').querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ add(k, it, C.STYLES[+b.dataset.i]); closeSheets(); }; });
   $('opt-x').onclick = closeSheets;
+}
+function pickTaco(k, it){
+  var h = '<h2>カンペチャーノタコス 4P以上</h2><div class="hint">枚数を選んでください（4枚目からは1枚 +¥300）</div>';
+  for (var n=4; n<=C.TACO4.max; n++){ h += '<button class="opt" data-n="'+n+'">'+n+'ピース<b>'+yen(C.TACO4.base+(n-4)*C.TACO4.step)+'</b></button>'; }
+  h += '<button class="ghost" id="opt-x">やめる</button>';
+  $('opt-sheet').innerHTML = h; openSheet('opt-sheet');
+  $('opt-sheet').querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ var n=+b.dataset.n;
+    add(k, Object.assign({}, it, { unit:n+'ピース', price:C.TACO4.base+(n-4)*C.TACO4.step }), { id:'n'+n, ja:'', price:0 }); closeSheets(); }; });
+  $('opt-x').onclick = closeSheets;
+}
+function pickRamen(k, it){
+  var top = findItem('トッピング（1種）'), cha = findItem('自家製焼豚');
+  var opts = [];
+  if (top && !C.isSold(top.name)) C.TOPPINGS.forEach(function(t){ opts.push({ ja:t, line:'トッピング（1種）', unit:top.unit, price:top.price }); });
+  if (cha && !C.isSold(cha.name)) opts.push({ ja:'自家製焼豚（'+cha.unit+'）', line:'自家製焼豚', unit:cha.unit, price:cha.price, own:true });
+  var sel = {};
+  function draw(){
+    var extra = opts.reduce(function(a,o,i){ return a+(sel[i]?o.price:0); },0);
+    var h = '<h2>'+C.cleanName(it.name)+'</h2><div class="hint">トッピングを選べます（いくつでも・なしでもOK）</div><div class="tops">';
+    opts.forEach(function(o,i){ h += '<button class="tp'+(sel[i]?' on':'')+'" data-i="'+i+'">'+(sel[i]?'✓ ':'')+o.ja+'<small>+'+yen(o.price)+'</small></button>'; });
+    h += '</div><button class="big" id="r-ok">カートに入れる　'+yen(it.price+extra)+'</button><button class="ghost" id="opt-x">やめる</button>';
+    $('opt-sheet').innerHTML = h;
+    $('opt-sheet').querySelectorAll('.tp').forEach(function(b){ b.onclick=function(){ sel[b.dataset.i]=!sel[b.dataset.i]; draw(); }; });
+    $('opt-x').onclick = closeSheets;
+    $('r-ok').onclick = function(){
+      var uid = '|r'+Date.now();
+      var tops = opts.filter(function(o,i){ return sel[i] && !o.own; }).map(function(o){ return o.ja; });
+      cart.push({ ck:k+uid, key:k, name:C.cleanName(it.name), unit:it.unit||'', price:it.price, qty:1, style:tops.length?'トッピング：'+tops.join('・'):'', stylePrice:0, bundle:uid });
+      if (tops.length) cart.push({ ck:'top'+uid, key:'top', name:'トッピング（1種）', unit:top.unit, price:top.price, qty:tops.length, style:tops.join('・'), stylePrice:0, bundle:uid, sub:true });
+      opts.forEach(function(o,i){ if (sel[i] && o.own) cart.push({ ck:'cha'+uid, key:'cha', name:o.line, unit:o.unit, price:o.price, qty:1, style:'', stylePrice:0, bundle:uid, sub:true }); });
+      closeSheets(); renderList($('list').dataset.gid); renderBar();
+    };
+  }
+  draw(); openSheet('opt-sheet');
 }
 function add(k, it, st){
   var ck = k + '|' + (st?st.id:'');
@@ -259,7 +357,8 @@ function renderCart(){
   var h = '<h2>ご注文内容の確認</h2><div class="hint">席 '+seat+'</div>';
   cart.forEach(function(c,i){
     h += '<div class="line"><div class="t">'+c.name+'<small>'+(c.unit||'')+(c.style?'・'+c.style:'')+'　'+yen(c.price+c.stylePrice)+'</small></div>'+
-      '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span><button data-d="1" data-i="'+i+'">＋</button></div></div>';
+      (c.sub ? '<div class="qty"><span>×'+c.qty+'</span></div></div>' : c.bundle ? '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span></div></div>' :
+      '<div class="qty"><button data-d="-1" data-i="'+i+'">−</button><span>'+c.qty+'</span><button data-d="1" data-i="'+i+'">＋</button></div></div>');
   });
   h += '<textarea id="memo" placeholder="ご要望があれば（例：氷少なめ、マスタードあり、割り物はトニックで など）"></textarea>';
   h += '<div class="total"><span>合計（税込）</span><span>'+yen(sum())+'</span></div>';
@@ -269,7 +368,7 @@ function renderCart(){
   $('cart-sheet').innerHTML = h; $('memo').value = memo; openSheet('cart-sheet');
   $('cart-sheet').querySelectorAll('.qty button').forEach(function(b){ b.onclick=function(){
     var c=cart[+b.dataset.i]; c.qty+= +b.dataset.d; if(c.qty>10) c.qty=10;
-    if(c.qty<=0) cart.splice(+b.dataset.i,1);
+    if(c.qty<=0){ cart.splice(+b.dataset.i,1); if(c.bundle && !c.sub) cart=cart.filter(function(x){ return x.bundle!==c.bundle; }); }
     renderList($('list').dataset.gid); renderBar();
     if(!cart.length){ closeSheets(); return; } renderCart();
   }; });

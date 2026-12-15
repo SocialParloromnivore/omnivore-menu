@@ -9,6 +9,10 @@ window.OMNI_ORDER = {
   STAFF_ITEMS: [
     { name: 'ボトルチャージ', unit: '1人', price: 2000 }
   ],
+  // タコス4P以上（売価表：4枚¥1,300、5枚目から+¥300ずつ）
+  TACO4: { base: 1300, step: 300, max: 8 },
+  // ラーメンのトッピング（売価表 #154：1種¥100）
+  TOPPINGS: ['たまご', 'きくらげ', 'バター', 'パクチー', 'きざみにんにく'],
   // 割り物の付く品（addon: true）で選べる飲み方。price は単価への加算額。
   STYLES: [
     { id: 'straight', ja: 'ストレート', price: 0 },
