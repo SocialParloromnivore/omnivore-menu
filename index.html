@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-20b -->
+<!-- omnivore-menu build 2026-12-20c -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -443,6 +443,7 @@ const IMAGES = {
   "campari": "images/campari.jpg",
   "ichiros_white": "images/ichiros_white.jpg",
   "gin_hachioji_elderflower": "images/gin_hachioji_elderflower.jpg",
+  "gin_kanomori": "images/gin_kanomori.jpg",
   "shochu_atbrew_ochawari": "images/shochu_atbrew_ochawari.jpg",
   "shochu_wakashio_newpot": "images/shochu_wakashio_newpot.jpg",
   "tamagawa_timemachine": "images/tamagawa_timemachine.jpg",
@@ -786,6 +787,7 @@ const MENU = [
         id: "spirits-gin", name: "ジン", nameEn: "Gin",
         items: [
           { name: "トーキョーハチオウジン エルダーフラワー", addon: true, img: "gin_hachioji_elderflower", unit: "1杯", price: 900, desc: "東京・八王子の小さな蒸溜所が造るロンドンドライジン。エルダーフラワーのマスカットを思わせる甘く華やかな香りが主役で、口当たりはなめらか。ソーダで割ると花の香りがふわっと開きます。アルコール40%。" },
+          { name: "<span style='color:red'>【欠品中】</span> 養命酒製造 クラフトジン 香の森", addon: true, img: "gin_kanomori", unit: "1杯", price: 900, desc: "あの養命酒が長野で造るクラフトジン。和のハーブ「クロモジ（黒文字）」を主役に、森の中を歩いているような清々しい香り。ウッディで爽やか、後味はすっきり。ソーダ割りで香りが引き立ちます。" },
           { name: "タンカレー No.TEN", addon: true, img: "tanqueray_ten", unit: "1杯", price: 900, desc: "タンカレーの最上級ライン、No.TEN（ナンバーテン）。「Tiny Ten」と呼ばれる小型の蒸溜器で少量生産し、グレープフルーツ・オレンジ・ライムの生の柑橘とカモミールを丸ごと蒸溜に加えた贅沢なレシピ。フレッシュな柑橘の香りが際立ち、ジントニックにすると真価を発揮します。アルコール47.3%。" },
           { name: "季のTEA 京都ドライジン", addon: true, img: "kinotea", unit: "1杯", price: 900, desc: "京都蒸溜所の「季の美」シリーズから、お茶を主役にしたジン。宇治のお茶の旨みと渋み、ほのかな甘い香りが、ジンのボタニカルにすっと溶け込みます。ソーダ割りやトニックで、お茶の香りを楽しんでください。" },
           { name: "BOMBAY SAPPHIRE", addon: true, img: "bombay", unit: "1杯", price: 500, desc: "1761年のレシピをもとに英国で生まれたロンドンドライジン。10種類のボタニカルを蒸気蒸留で香り立てた、クリアでエレガントな味わい。アルコール47%。" },
@@ -1138,6 +1140,7 @@ var I18N = {
     "Laurent Perrier": { d: "A distinguished Champagne house founded in 1812. The Ultra Brut (brut nature) has no dosage, letting the pure Chardonnay character shine." },
     "Jameson": { d: "Founded in Dublin in 1780 and now the world's best-selling Irish whiskey. Triple distillation gives a smooth, clean palate with sweet vanilla and nutty aromas. Equally at home neat or in a highball." },
     "トーキョーハチオウジン エルダーフラワー": { n: "Tokyo Hachioji Gin Elder Flower", d: "A London dry gin from a small distillery in Hachioji, Tokyo. Elderflower leads, with a sweet, muscat-like floral nose and a smooth palate. Soda opens the flowers right up. 40% ABV." },
+    "養命酒製造 クラフトジン 香の森": { n: "Yomeishu Craft Gin Kanomori", d: "A craft gin distilled in Nagano by Yomeishu, the herbal-tonic maker. Built around kuromoji, a Japanese aromatic tree, it smells like a walk through the woods. Woody, fresh and clean on the finish. Lovely with soda." },
     "季のTEA 京都ドライジン": { n: "KI NO TEA Kyoto Dry Gin", d: "A tea-led gin from The Kyoto Distillery's KI NO BI range. The umami and gentle bitterness of Uji tea melt into the gin's botanicals. Try it with soda or tonic to bring out the tea aroma." },
     "伊江島ラム サンタマリア ゴールド": { n: "Iejima Rum Santa Maria Gold", d: "Rum made from sugar cane grown on Iejima island, Okinawa. A barrel-rested gold style with brown-sugar sweetness and a smooth palate. On the rocks or with soda." },
     "タンカレー No.TEN": { n: "Tanqueray No. TEN", d: "Tanqueray's top-of-the-line gin. Distilled in small batches in a little still nicknamed \"Tiny Ten\", with whole fresh grapefruit, orange and lime plus chamomile going into the still. Bright, fresh citrus leads, and it really comes into its own in a gin and tonic. 47.3% ABV." },
