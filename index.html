@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-20c -->
+<!-- omnivore-menu build 2026-12-20d -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -397,6 +397,7 @@ const IMAGES = {
   "prucia": "images/prucia.jpg",
   "hoegaarden": "images/hoegaarden.jpg",
   "hot_wine": "images/hot_wine.jpg",
+  "hot_wine_white": "images/hot_wine_white.jpg",
   "sangria_red": "images/sangria_red.jpg",
   "sangria_white": "images/sangria_white.jpg",
   "chateau_jun_red": "images/chateau_jun_red.jpg",
@@ -691,7 +692,8 @@ const MENU = [
       {
         id: "wine-glass", name: "グラス", nameEn: "Glass",
         items: [
-          { name: "ホットワイン", img: "hot_wine", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。赤ワインにシナモン、クローブ、オレンジスライスを入れて、アガベシロップでほんのり甘く温めました。スパイスの香りで体の芯からぽかぽかに。寒い日の一杯目にも、締めの一杯にもどうぞ。" },
+          { name: "ホットワイン（赤）", img: "hot_wine", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。赤ワインにシナモン、クローブ、オレンジスライスを入れて、アガベシロップでほんのり甘く温めました。スパイスの香りで体の芯からぽかぽかに。寒い日の一杯目にも、締めの一杯にもどうぞ。" },
+          { name: "ホットワイン（白）", img: "hot_wine_white", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。白ワインに生姜とレモンスライスを入れて、アガベシロップでほんのり甘く温めました。生姜のぴりっとした温かさと、レモンの爽やかな香り。赤よりすっきり飲みたい方に。" },
           { name: "<span style='color:red'>【欠品中】</span> 赤サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", img: "sangria_red", unit: "1杯", price: 1000, desc: "赤ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りが赤ワインに溶け込んで、まろやかで飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "<span style='color:red'>【欠品中】</span> 白サングリア", addon: true, addonJa: "ソーダ割り +100（税込）", addonEn: "With soda +¥100 (incl. tax)", img: "sangria_white", unit: "1杯", price: 1000, desc: "白ワインにオレンジなどのフルーツを漬け込んだ自家製サングリア。果実の甘みと香りがワインに溶け込んで、すっきり飲みやすい仕上がり。よく冷やしてお出しします。仕込みの量に限りがあるので、なくなり次第終了です。" },
           { name: "がぶ飲みシャトージュン・赤", img: "chateau_jun_red", price: 1000, desc: "山梨県産ぶどう100%使用。スクリューキャップで開けやすく、低アルコールで飲み疲れないドライな辛口。まさにがぶ飲みできる赤ワイン。" },
@@ -1021,7 +1023,8 @@ var I18N = {
     "コドルニウ キュヴェ クラシコ セック オーガニック グラス": { n: "Codorníu Cuvée Clásico Sec Organic (Glass)", d: "Cava from Codorníu, Spain's oldest winery, founded in 1551, made with organically grown grapes. Second fermentation in the bottle, as in Champagne, gives fine bubbles and notes of green apple and citrus. \"Sec\" means off-dry: soft, gentle and very easy to drink." },
     "コドルニウ キュヴェ クラシコ セック オーガニック ハーフボトル": { n: "Codorníu Cuvée Clásico Sec Organic (Half Bottle)", d: "A half bottle of the organic cava from Codorníu, Spain's oldest winery, founded in 1551. Fine bottle-fermented bubbles with green apple and citrus. \"Sec\" means off-dry: soft and gentle. Just the right size for two." },
     "QUARTET ハーフボトル": { n: "QUARTET (Half Bottle)", d: "From Anderson Valley, California, made by Roederer Estate. Creamy bubbles and generous fruit." },
-    "ホットワイン": { n: "Hot Wine (Mulled Wine)", d: "<b>Winter only.</b> Red wine warmed with cinnamon, cloves and an orange slice, lightly sweetened with agave syrup. Spiced and warming, right down to your core. Great as a first drink on a cold day, or a nightcap." },
+    "ホットワイン（白）": { n: "Hot Wine (White)", d: "<b>Winter only.</b> White wine warmed with ginger and a lemon slice, lightly sweetened with agave syrup. Gentle ginger heat with a fresh lemon aroma — a lighter alternative to the red." },
+    "ホットワイン（赤）": { n: "Hot Wine (Red)", d: "<b>Winter only.</b> Red wine warmed with cinnamon, cloves and an orange slice, lightly sweetened with agave syrup. Spiced and warming, right down to your core. Great as a first drink on a cold day, or a nightcap." },
     "赤サングリア": { n: "Red Sangria", d: "House-made sangria: red wine steeped with orange and other fruit. The sweetness and aroma of the fruit melt into the wine for a smooth, easy glass. Served well chilled. Made in small batches, so it is available only while it lasts." },
     "白サングリア": { n: "White Sangria", d: "House-made sangria: white wine steeped with orange and other fruit. The sweetness and aroma of the fruit melt into the wine, and it goes down very easily. Served well chilled. Made in small batches, so it is available only while it lasts." },
     "がぶ飲みシャトージュン・赤": { n: "Chateau Jun Red", d: "100% Yamanashi-grown grapes. Screw cap, low alcohol, dry and easy — a red you really can drink by the glassful." },
