@@ -1377,7 +1377,7 @@ function rnTile(i, src, icon, label, n, onclick) {
 }
 function rnHome(top) {
   const ja = LANG === 'ja';
-  const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => rnTile(i, rnPickFrom(getAllItems(g)), g.icon, omLabel(g), getAllItems(g).length, `selectGenre('${g.id}')`)).join('');
+  const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => rnTile(i, rnPickFrom(g.subs ? g.subs.filter(sb => !/-toppings$/.test(sb.id)).reduce((a, sb) => a.concat(sb.items), []) : (g.items || [])), g.icon, omLabel(g), getAllItems(g).length, `selectGenre('${g.id}')`)).join('');
   const chips = top.subs.filter(s => s.id !== 'top-welcome').map(s => `<button class="rn-chip" onclick="selectSub('top','${s.id}',event)">${omLabel(s)}</button>`).join('');
   const mq = `<p class="rn-mq">${ja ? '下記QRコードより携帯でも同じメニューをご覧いただけます。' : I18N.ui.welcome2}<img src="${IMAGES['qr_code']}" alt="QR"></p>`;
   return `<div class="rn-tiles" id="rn-tiles">${tiles}</div><div class="rn-chips">${chips}</div>${mq}`;
