@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-21c -->
+<!-- omnivore-menu build 2026-12-21d -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -224,7 +224,7 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
   #modal-price { font-size: 24px; }
 }
 /* iPad横表示：モバイルと同じ上部横スクロールレイアウト */
-@media (orientation: landscape) and (min-width: 769px) {
+@media (min-width: 769px) {
   #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   #sidebar { width: 100%; height: auto; flex-direction: column; flex-shrink: 0; }
   #lang-toggle { top: 16px; right: 18px; font-size: 12px; padding: 5px 12px; }
@@ -302,6 +302,31 @@ html, body { height: 100%; background: var(--off-white); color: var(--text); fon
 #drink-grid.top-grid > div {
   min-height: auto !important;
 }
+
+/* ===== renewal: category tiles ===== */
+#genre-list { display:none !important; }
+.rn-back { background:#fff !important; color:var(--pink) !important; border-color:#fff !important; font-weight:600 !important; }
+.rn-home { padding:4px 0 24px; }
+.rn-hello { text-align:center; color:#444; line-height:1.9; font-size:clamp(12.5px,1.6vw,15px); margin:4px auto 16px; max-width:640px; }
+.rn-hello span { display:block; font-weight:600; color:var(--pink-dim); font-size:clamp(14px,1.9vw,17px); }
+.rn-hello b { display:block; font-size:clamp(16px,2.4vw,22px); font-weight:600; color:#222; margin-bottom:4px; }
+.rn-tiles { display:grid; grid-template-columns:repeat(4,1fr); grid-gap:12px; gap:12px; }
+.rn-tile { position:relative; display:block; width:100%; padding:0; border:0; border-radius:14px; overflow:hidden; cursor:pointer; background:var(--pink-bg); box-shadow:0 2px 10px rgba(255,46,139,0.10); font-family:inherit; animation:fadeUp 0.35s ease both; }
+.rn-tile .rn-ph { display:block; position:relative; width:100%; padding-top:78%; }
+.rn-tile img, .rn-tile .rn-emo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; display:block; }
+.rn-tile .rn-emo { display:flex; align-items:center; justify-content:center; font-size:44px; }
+.rn-tile .rn-cap { display:block; position:absolute; left:0; right:0; bottom:0; padding:22px 12px 10px; background:linear-gradient(to top, rgba(26,0,16,0.78), rgba(26,0,16,0)); color:#fff; text-align:left; }
+.rn-tile .rn-nm { display:block; font-size:clamp(14px,1.7vw,17px); font-weight:600; line-height:1.3; }
+.rn-tile .rn-ct { display:block; font-size:11px; opacity:0.85; margin-top:2px; }
+.rn-chips { text-align:center; margin:18px 0 4px; }
+.rn-chip { display:inline-block; margin:0 5px 8px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--border); background:#fff; color:var(--pink-dim); font-family:inherit; font-size:13px; font-weight:500; cursor:pointer; }
+@media (max-width: 768px) { .rn-hello span { display:none; } .rn-hello b { margin-bottom:0; } .rn-tiles { grid-template-columns:1fr 1fr; grid-gap:10px; gap:10px; } .rn-tile .rn-ph { padding-top:72%; } }
+@media (min-width: 769px) and (orientation: portrait) { .rn-tiles { grid-template-columns:repeat(3,1fr); } }
+#drink-grid.top-grid.rn-wide { max-width:1100px; width:100%; }
+body.rn-at-home #header { display:none; }
+.rn-mq { text-align:center; margin:14px 0 0; font-size:12.5px; color:var(--text-muted); line-height:1.8; }
+.rn-mq img { display:block; margin:6px auto 0; width:110px; height:110px; }
+@media (max-width: 768px) { .rn-mq { display:none; } }
 </style>
 </head>
 <body>
@@ -1317,29 +1342,69 @@ function renderGenreList() {
   const bar = document.getElementById('sub-bar');
   if (bar) {
     const ag = MENU.find(g => g.id === currentGenreId);
-    bar.innerHTML = (ag && ag.subs) ? ag.subs.map(s => `<button class="sub-btn ${s.id === currentSubId ? 'active' : ''}" onclick="selectSub('${ag.id}','${s.id}',event)">${omLabel(s)}${ag.type === 'top' ? '' : `<span class="sub-count">${s.items.length}</span>`}</button>`).join('') : '';
-    bar.style.display = bar.innerHTML ? '' : 'none';
+    const ja = LANG === 'ja';
+    let h = '';
+    if (ag && rnLevel() > 0) {
+      if (rnMulti(ag) && currentSubId) {
+        h += `<button class="sub-btn rn-back" onclick="rnUp()">‹ ${omLabel(ag)}</button>`;
+        h += `<button class="sub-btn" onclick="goHome()">${ja ? 'カテゴリ一覧' : 'Categories'}</button>`;
+      } else {
+        h += `<button class="sub-btn rn-back" onclick="rnUp()">‹ ${ja ? 'カテゴリ一覧' : 'Categories'}</button>`;
+      }
+    }
+    bar.innerHTML = h;
+    bar.style.display = h ? '' : 'none';
   }
 }
 
+function rnMulti(g) { return g && g.type !== 'top' && g.subs && g.subs.length > 1; }
+function rnLevel() { const g = getGenre(currentGenreId); if (!g || g.type === 'top') return (!g || currentSubId === 'top-welcome') ? 0 : 1; return (rnMulti(g) && currentSubId) ? 2 : 1; }
+function rnDepth() { try { return (history.state && history.state.rn) || 0; } catch(e) { return 0; } }
+function rnGo() { const d = rnLevel(); try { if (d > rnDepth()) history.pushState({rn:d}, ''); } catch(e) {} }
+function rnApplyUp() { const g = getGenre(currentGenreId); if (rnMulti(g) && currentSubId) { currentSubId = null; } else { currentGenreId = 'top'; currentSubId = 'top-welcome'; } renderGenreList(); renderContent(); }
+function rnUp() { if (rnDepth() > 0) history.back(); else rnApplyUp(); }
+function goHome() { const d = rnDepth(); if (d > 0) { history.go(-d); } else { currentGenreId = 'top'; currentSubId = 'top-welcome'; renderGenreList(); renderContent(); } }
+window.addEventListener('popstate', function(){ const t = rnDepth(); let guard = 3; while (rnLevel() > t && guard--) rnApplyUp(); });
+function rnPickFrom(items) {
+  const its = items.filter(it => it.img && IMAGES[it.img] && !omIsSold(it.name) && !it.cardImgOnly);
+  return its.length ? IMAGES[its[Math.floor(Math.random() * its.length)].img] : null;
+}
+function rnTile(i, src, icon, label, n, onclick) {
+  const ja = LANG === 'ja';
+  const ph = src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="rn-emo">${icon || ''}</span>`;
+  return `<button class="rn-tile" style="animation-delay:${i*0.03}s" onclick="${onclick}"><span class="rn-ph">${ph}</span><span class="rn-cap"><span class="rn-nm">${icon ? icon + ' ' : ''}${label}</span><span class="rn-ct">${n}${ja ? '品' : ' items'}</span></span></button>`;
+}
+function rnHome(top) {
+  const ja = LANG === 'ja';
+  const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => rnTile(i, rnPickFrom(g.subs ? g.subs.filter(sb => !/-toppings$/.test(sb.id)).reduce((a, sb) => a.concat(sb.items), []) : (g.items || [])), g.icon, omLabel(g), getAllItems(g).length, `selectGenre('${g.id}')`)).join('');
+  const chips = top.subs.filter(s => s.id !== 'top-welcome').map(s => `<button class="rn-chip" onclick="selectSub('top','${s.id}',event)">${omLabel(s)}</button>`).join('');
+  const mq = `<p class="rn-mq">${ja ? '下記QRコードより携帯でも同じメニューをご覧いただけます。' : I18N.ui.welcome2}<img src="${IMAGES['qr_code']}" alt="QR"></p>`;
+  return `<div class="rn-tiles" id="rn-tiles">${tiles}</div><div class="rn-chips">${chips}</div>${mq}`;
+}
 function selectGenre(id) {
   currentGenreId = id;
   const genre = getGenre(id);
-  currentSubId = genre.subs ? genre.subs[0].id : null;
+  currentSubId = rnMulti(genre) ? null : (genre.subs ? genre.subs[0].id : null);
   renderGenreList();
   renderContent();
+  rnGo();
+  document.getElementById('drink-grid').scrollTop = 0;
 }
 
 function selectSub(genreId, subId, e) {
-  e.stopPropagation();
+  if (e) e.stopPropagation();
   currentGenreId = genreId;
   currentSubId = subId;
   renderGenreList();
   renderContent();
+  rnGo();
+  document.getElementById('drink-grid').scrollTop = 0;
 }
 
 function renderContent() {
   const genre = getGenre(currentGenreId);
+  document.body.classList.toggle('rn-at-home', genre.type === 'top' && currentSubId === 'top-welcome');
+  if (rnMulti(genre) && !currentSubId) { document.getElementById('genre-title').textContent = genre.nameEn; document.getElementById('genre-desc').textContent = (LANG === 'ja') ? genre.desc : (I18N.genreDesc[genre.id] || genre.desc); const gg = document.getElementById('drink-grid'); gg.classList.add('top-grid','top-wide','rn-wide'); gg.innerHTML = `<div class="rn-home"><div class="rn-tiles">${genre.subs.map((sb, i) => rnTile(i, rnPickFrom(sb.items), '', omLabel(sb), sb.items.length, `selectSub('${genre.id}','${sb.id}',null)`)).join('')}</div></div>`; return; }
 
   // Special top page
   if (genre.type === 'top') {
@@ -1391,21 +1456,22 @@ function renderContent() {
             <div class="ord-card">
               <div class="ord-ttl">🗣 ${ja ? '口頭で注文' : 'Order by voice'}</div>
               <p>${ja ? 'メニューをご覧のうえ、<br>見えているお酒も含めて<br>お気軽に店主へお申し付けください。' : 'Browse the menu and just tell the owner<br>what you would like — including<br>any bottle you can see.'}</p>
-              <button class="ord-btn" onclick="selectGenre('${next}')">${ja ? 'メニューを見る ›' : 'See the menu ›'}</button>
+              <button class="ord-btn" onclick="document.getElementById('rn-tiles').scrollIntoView({behavior:'smooth'})">${ja ? 'メニューを見る ›' : 'See the menu ›'}</button>
             </div>
           </div>
         </div>`;
+      topGrid.innerHTML += `<div class="rn-home">${rnHome(genre)}</div>`;
+      topGrid.classList.add('rn-wide');
       omDrawOrderQr();
       return;
     } else {
-      inner = `
-        <div style="text-align:center;line-height:2;font-size:clamp(13px,2vw,15px);color:#444;max-width:460px;">
-          <p style="font-size:clamp(16px,3vw,24px);font-weight:600;color:#222;margin-bottom:12px;">${LANG === 'ja' ? 'ご来店いただきありがとうございます。' : I18N.ui.welcomeTitle}</p>
-          <p>${LANG === 'ja' ? 'こちらのiPadはメニューの閲覧が可能なだけで、<br>注文できません。<br>ご注文は見えているお酒を含め、<br>お気軽に口頭でお申し付けください。' : I18N.ui.welcome1}</p>
-          <p style="margin-top:10px;">${LANG === 'ja' ? 'また、下記QRコードより携帯でも<br>同じメニューをご覧いただけます。' : I18N.ui.welcome2}</p>
-        </div>
-        <img src="${IMAGES['qr_code']}" alt="QRコード" style="width:clamp(140px,30vw,220px);height:clamp(140px,30vw,220px);object-fit:contain;">
-      `;
+      topGrid.classList.add('top-wide'); topGrid.classList.add('rn-wide');
+      const ja = LANG === 'ja';
+      topGrid.innerHTML = `<div class="rn-home">
+        <p class="rn-hello"><b>${ja ? 'ご来店いただきありがとうございます。' : I18N.ui.welcomeTitle}</b><span>${ja ? 'こちらのiPadはメニューの閲覧が可能なだけで、注文できません。<br>ご注文は見えているお酒を含め、お気軽に口頭でお申し付けください。' : I18N.ui.welcome1}</span></p>
+        ${rnHome(genre)}
+      </div>`;
+      return;
     }
     topGrid.innerHTML = `<div style="${wrapStyle}">${inner}</div>`;
     return;
