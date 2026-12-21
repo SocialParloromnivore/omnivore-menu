@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-21f -->
+<!-- omnivore-menu build 2026-12-21g -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -327,6 +327,29 @@ body.rn-at-home #header { display:none; }
 .rn-mq { text-align:center; margin:14px 0 0; font-size:12.5px; color:var(--text-muted); line-height:1.8; }
 .rn-mq img { display:block; margin:6px auto 0; width:110px; height:110px; }
 @media (max-width: 768px) { .rn-mq { display:none; } }
+
+/* ===== header QRs (12/21) ===== */
+#kanpai-msg .qrs { display:none; }
+#kanpai-msg .rv-ph { font-weight:600; }
+#kanpai-msg .rv-ph .rv-link { display:table; }
+@media (min-width: 769px) {
+  #logo { min-height:150px; }
+  #kanpai-msg { top:14px !important; transform:translateX(-50%) !important; }
+  #kanpai-msg .qrs { display:flex; justify-content:center; align-items:flex-start; }
+  #kanpai-msg .q { display:flex; flex-direction:column; align-items:center; margin:0 18px; white-space:nowrap; }
+  #kanpai-msg .q img { width:62px; height:62px; background:#fff; padding:4px; border-radius:8px; display:block; }
+  #kanpai-msg .q span { margin-top:5px; font-size:11px; line-height:1.4; font-weight:600; text-align:center; }
+  #kanpai-msg .q small { display:block; font-weight:400; font-size:9.5px; opacity:0.85; margin-top:1px; }
+  #kanpai-msg .rv-ph { display:none; }
+  #kanpai-msg .kp { margin-top:8px; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  #kanpai-msg .q { margin:0 10px; }
+  #kanpai-msg .q span { font-size:10px; }
+  #kanpai-msg .kp { font-size:11px; }
+}
+.rn-chip-ph { display:none; }
+@media (max-width: 768px) { .rn-chip-ph { display:inline-block; } }
 </style>
 </head>
 <body>
@@ -1278,8 +1301,14 @@ function renderKanpai() {
   var k = document.getElementById('kanpai-msg');
   if (!k) return;
   var ja = (LANG === 'ja');
-  var rv = (REVIEW_URL && IMAGES['qr_review']) ? '<div class="rv"><img src="' + IMAGES['qr_review'] + '" alt="Google review QR"><div class="rv-text">' + (ja ? 'よろしければ、Googleマップに<br>クチコミをお願いします。<small>QRコードを携帯で読み取ってください</small>' : 'Enjoying your visit?<br>We would love a Google review.<small>Scan the QR code with your phone</small>') + '<a class="rv-link" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + (ja ? '★ Googleでクチコミを書く' : '★ Write a Google review') + '</a></div></div>' : '';
-  k.innerHTML = rv + '<div class="kp">' + (ja ? 'また一緒に乾杯できる準備もできておりますので、お気軽にお声がけください。' : 'The owner is always thirsty. A drink sent his way is never turned down.') + '</div>';
+  function q(img, html) { return IMAGES[img] ? '<div class="q"><img src="' + IMAGES[img] + '" alt=""><span>' + html + '</span></div>' : ''; }
+  var qrs = '<div class="qrs">' +
+    q('qr_review', ja ? 'Googleマップに<br>クチコミをお願いします' : 'Enjoying your visit?<br>Please leave a Google review') +
+    q('qr_code', ja ? '携帯でも<br>同じメニューを見られます' : 'See this menu<br>on your phone') +
+    q('qr_wifi', ja ? '無料Wi-Fi<small>PW: Omnivore2025</small>' : 'Free Wi-Fi<small>PW: Omnivore2025</small>') +
+    '</div>';
+  var ph = (REVIEW_URL ? '<div class="rv-ph">' + (ja ? 'よろしければ、Googleマップにクチコミをお願いします。' : 'Enjoying your visit? We would love a Google review.') + '<a class="rv-link" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + (ja ? '★ Googleでクチコミを書く' : '★ Write a Google review') + '</a></div>' : '');
+  k.innerHTML = qrs + ph + '<div class="kp">' + (ja ? 'また一緒に乾杯できる準備もできておりますので、お気軽にお声がけください。' : 'The owner is always thirsty. A drink sent his way is never turned down.') + '</div>';
 }
 
 function toggleLang() {
@@ -1377,9 +1406,8 @@ function rnTile(i, src, icon, label, n, onclick) {
 function rnHome(top) {
   const ja = LANG === 'ja';
   const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => rnTile(i, rnPickFrom(g.subs ? g.subs.filter(sb => !/-toppings$/.test(sb.id)).reduce((a, sb) => a.concat(sb.items), []) : (g.items || [])), g.icon, omLabel(g), getAllItems(g).length, `selectGenre('${g.id}')`)).join('');
-  const chips = top.subs.filter(s => s.id !== 'top-welcome').map(s => `<button class="rn-chip" onclick="selectSub('top','${s.id}',event)">${omLabel(s)}</button>`).join('');
-  const mq = `<p class="rn-mq">${ja ? '下記QRコードより携帯でも同じメニューをご覧いただけます。' : I18N.ui.welcome2}<img src="${IMAGES['qr_code']}" alt="QR"></p>`;
-  return `<div class="rn-tiles" id="rn-tiles">${tiles}</div><div class="rn-chips">${chips}</div>${mq}`;
+  const chips = top.subs.filter(s => s.id === 'top-wifi').map(s => `<button class="rn-chip rn-chip-ph" onclick="selectSub('top','${s.id}',event)">${omLabel(s)}</button>`).join('');
+  return `<div class="rn-tiles" id="rn-tiles">${tiles}</div><div class="rn-chips">${chips}</div>`;
 }
 function selectGenre(id) {
   currentGenreId = id;
