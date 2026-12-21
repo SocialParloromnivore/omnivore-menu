@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- omnivore-menu build 2026-12-21b -->
+<!-- omnivore-menu build 2026-12-21c -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Parlor omnivore — Drinks</title>
@@ -398,6 +398,7 @@ const IMAGES = {
   "hoegaarden": "images/hoegaarden.jpg",
   "hot_wine": "images/hot_wine.jpg",
   "hanakaze": "images/hanakaze.jpg",
+  "jameson_earlgrey": "images/jameson_earlgrey.jpg",
   "hot_wine_white": "images/hot_wine_white.jpg",
   "sangria_red": "images/sangria_red.jpg",
   "sangria_white": "images/sangria_white.jpg",
@@ -575,7 +576,8 @@ const MENU = [
           { name: "<span style='color:red'>【欠品中】</span> どん兵衛の出汁割り", img: "donbei_can", unit: "1杯", price: 1200, desc: "<b>数量限定</b>。セブンで出たばかりの日清「飲むどん兵衛」（鰹×昆布のWだし）で、日本酒を出汁割りに。カウンターに並んでいるカップ酒からお好きな1本を選んでいただき、だし缶1本と合わせて温めてお出しします。だしの旨みと燗酒がひとつになる、冬のこの時期だけの一杯。無くなり次第終了です。<br><b>黒松剣菱を選んだ場合のみ ¥1,500 になります</b>" },
           { name: "RICE & HOP 交酒 花風（ハナカゼ）", img: "hanakaze", unit: "90ml", price: 1500, desc: "<b>限定・初入荷</b>。秋田・男鹿の「稲とアガベ」が造る、米とホップを一緒に醸した「交酒（こうしゅ）」。日本酒の造りをベースに、ホップの爽やかで華やかな香りが重なる、日本酒でもビールでもない新しいお酒です。度数14度。冷やしてストレート、白ワイングラスでどうぞ。<br>分類：その他の醸造酒" },
           { name: "ホットワイン（赤）", img: "hot_wine", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。赤ワインにシナモン、クローブ、オレンジスライスを入れて、アガベシロップでほんのり甘く温めました。スパイスの香りで体の芯からぽかぽかに。寒い日の一杯目にも、締めの一杯にもどうぞ。" },
-          { name: "ホットワイン（白）", img: "hot_wine_white", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。白ワインに生姜とレモンスライスを入れて、アガベシロップでほんのり甘く温めました。生姜のぴりっとした温かさと、レモンの爽やかな香り。赤よりすっきり飲みたい方に。" }
+          { name: "ホットワイン（白）", img: "hot_wine_white", unit: "1杯", price: 1000, desc: "<b>冬季限定</b>。白ワインに生姜とレモンスライスを入れて、アガベシロップでほんのり甘く温めました。生姜のぴりっとした温かさと、レモンの爽やかな香り。赤よりすっきり飲みたい方に。" },
+          { name: "ジェムソン アールグレイ紅茶割り（ホット）", img: "jameson_earlgrey", unit: "1杯（30ml）", price: 800, desc: "<b>限定</b>。アイリッシュウイスキーのジェムソン30mlを、淹れたてのアールグレイ紅茶で割ったホットの一杯。ベルガモットの華やかな香りと、ジェムソンのなめらかな甘さがよく合います。体が温まる、寒い日におすすめのウイスキーの飲み方です。" }
         ]
       }
     ]
@@ -777,6 +779,7 @@ const MENU = [
         id: "whisky-others", name: "その他", nameEn: "Others",
         items: [
           { name: "Jameson", addon: true, img: "jameson", unit: "1杯", price: 500, desc: "アイルランド・ダブリン発、1780年創業の世界で最も売れるアイリッシュウイスキー。3回蒸溜によるなめらかでクリーンな口当たりと、バニラとナッツの甘い香りが特徴。ストレートでもハイボールでも万能に楽しめる定番の一本。" },
+          { name: "ジェムソン アールグレイ紅茶割り（ホット）", img: "jameson_earlgrey", unit: "1杯（30ml）", price: 800, desc: "<b>限定</b>。アイリッシュウイスキーのジェムソン30mlを、淹れたてのアールグレイ紅茶で割ったホットの一杯。ベルガモットの華やかな香りと、ジェムソンのなめらかな甘さがよく合います。体が温まる、寒い日におすすめのウイスキーの飲み方です。" },
           { name: "ジャックダニエル", addon: true, img: "jack_daniels", unit: "1杯", price: 500, desc: "テネシー州リンチバーグ生まれのサワーマッシュウイスキー。チャコールメローイング製法による独特の滑らかさと、バニラとカラメルの甘み。世界で最も売れているアメリカンウイスキーの定番。" },
           { name: "オールドパリロード", addon: true, img: "old_pali_road", unit: "1杯", price: 1000, desc: "ハワイ・コオラウ蒸溜所がハワイで手工芸する希少なウイスキー。オアフ島の自然と職人技が生む、フルーティでなめらかな味わい。ハワイの風景を思わせるラベルも印象的な個性派。" },
           { name: "カバラン ソリスト ヴィーニョバリック", addon: true, img: "kavalan", unit: "1杯", price: 2500, desc: "台湾・カバラン蒸溜所がヴィーニョ（ワイン）樽でカスクストレングス熟成。57.8%の高アルコールながら、濃厚なフルーツとワインの甘み、スパイシーな余韻が絡み合う複雑な味わい。アジアを代表するシングルモルト。" },
@@ -1029,6 +1032,7 @@ var I18N = {
     "コドルニウ キュヴェ クラシコ セック オーガニック ハーフボトル": { n: "Codorníu Cuvée Clásico Sec Organic (Half Bottle)", d: "A half bottle of the organic cava from Codorníu, Spain's oldest winery, founded in 1551. Fine bottle-fermented bubbles with green apple and citrus. \"Sec\" means off-dry: soft and gentle. Just the right size for two." },
     "QUARTET ハーフボトル": { n: "QUARTET (Half Bottle)", d: "From Anderson Valley, California, made by Roederer Estate. Creamy bubbles and generous fruit." },
     "RICE & HOP 交酒 花風（ハナカゼ）": { n: "RICE & HOP Koshu \"Hanakaze\"", d: "<b>Limited — first arrival.</b> From Ine to Agave in Oga, Akita: a \"koshu\" brewed from rice and hops together. Sake-style brewing layered with bright, floral hop aromas — neither sake nor beer, but something new. 14% ABV. Best chilled and neat, in a white wine glass.<br>Category: other brewed alcohol" },
+    "ジェムソン アールグレイ紅茶割り（ホット）": { n: "Jameson & Earl Grey Tea (Hot)", d: "<b>Limited.</b> 30ml of Jameson Irish whiskey topped with freshly brewed Earl Grey tea, served hot. Bright bergamot aroma meets Jameson's smooth sweetness — a warming way to enjoy whisky on a cold day." },
     "ホットワイン（白）": { n: "Hot Wine (White)", d: "<b>Winter only.</b> White wine warmed with ginger and a lemon slice, lightly sweetened with agave syrup. Gentle ginger heat with a fresh lemon aroma — a lighter alternative to the red." },
     "ホットワイン（赤）": { n: "Hot Wine (Red)", d: "<b>Winter only.</b> Red wine warmed with cinnamon, cloves and an orange slice, lightly sweetened with agave syrup. Spiced and warming, right down to your core. Great as a first drink on a cold day, or a nightcap." },
     "赤サングリア": { n: "Red Sangria", d: "House-made sangria: red wine steeped with orange and other fruit. The sweetness and aroma of the fruit melt into the wine for a smooth, easy glass. Served well chilled. Made in small batches, so it is available only while it lasts." },
