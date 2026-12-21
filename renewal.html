@@ -1342,62 +1342,69 @@ function renderGenreList() {
   const bar = document.getElementById('sub-bar');
   if (bar) {
     const ag = MENU.find(g => g.id === currentGenreId);
-    const isHome = ag && ag.type === 'top' && (currentSubId === 'top-welcome' || !currentSubId);
+    const ja = LANG === 'ja';
     let h = '';
-    if (ag && !isHome) {
-      h += `<button class="sub-btn rn-back" onclick="goHome()">‹ ${LANG === 'ja' ? 'カテゴリ一覧' : 'Categories'}</button>`;
-      const subs = ag.type === 'top' ? ag.subs.filter(s => s.id !== 'top-welcome') : (ag.subs || []);
-      if (subs.length > 1 || ag.type === 'top') h += subs.map(s => `<button class="sub-btn ${s.id === currentSubId ? 'active' : ''}" onclick="selectSub('${ag.id}','${s.id}',event)">${omLabel(s)}${ag.type === 'top' ? '' : `<span class="sub-count">${s.items.length}</span>`}</button>`).join('');
+    if (ag && rnLevel() > 0) {
+      if (rnMulti(ag) && currentSubId) {
+        h += `<button class="sub-btn rn-back" onclick="rnUp()">‹ ${omLabel(ag)}</button>`;
+        h += `<button class="sub-btn" onclick="goHome()">${ja ? 'カテゴリ一覧' : 'Categories'}</button>`;
+      } else {
+        h += `<button class="sub-btn rn-back" onclick="rnUp()">‹ ${ja ? 'カテゴリ一覧' : 'Categories'}</button>`;
+      }
     }
     bar.innerHTML = h;
     bar.style.display = h ? '' : 'none';
   }
 }
 
-function goHome(fromPop) {
-  currentGenreId = 'top'; currentSubId = 'top-welcome';
-  renderGenreList(); renderContent();
-  if (!fromPop && history.state && history.state.rn) history.back();
-}
-function rnPush() { try { if (!(history.state && history.state.rn)) history.pushState({rn:1}, ''); } catch(e) {} }
-window.addEventListener('popstate', function(){ if (currentGenreId !== 'top' || currentSubId !== 'top-welcome') goHome(true); });
-function rnPick(g) {
-  const its = getAllItems(g).filter(it => it.img && IMAGES[it.img] && !omIsSold(it.name) && !it.cardImgOnly);
+function rnMulti(g) { return g && g.type !== 'top' && g.subs && g.subs.length > 1; }
+function rnLevel() { const g = getGenre(currentGenreId); if (!g || g.type === 'top') return (!g || currentSubId === 'top-welcome') ? 0 : 1; return (rnMulti(g) && currentSubId) ? 2 : 1; }
+function rnDepth() { try { return (history.state && history.state.rn) || 0; } catch(e) { return 0; } }
+function rnGo() { const d = rnLevel(); try { if (d > rnDepth()) history.pushState({rn:d}, ''); } catch(e) {} }
+function rnApplyUp() { const g = getGenre(currentGenreId); if (rnMulti(g) && currentSubId) { currentSubId = null; } else { currentGenreId = 'top'; currentSubId = 'top-welcome'; } renderGenreList(); renderContent(); }
+function rnUp() { if (rnDepth() > 0) history.back(); else rnApplyUp(); }
+function goHome() { const d = rnDepth(); if (d > 0) { history.go(-d); } else { currentGenreId = 'top'; currentSubId = 'top-welcome'; renderGenreList(); renderContent(); } }
+window.addEventListener('popstate', function(){ const t = rnDepth(); let guard = 3; while (rnLevel() > t && guard--) rnApplyUp(); });
+function rnPickFrom(items) {
+  const its = items.filter(it => it.img && IMAGES[it.img] && !omIsSold(it.name) && !it.cardImgOnly);
   return its.length ? IMAGES[its[Math.floor(Math.random() * its.length)].img] : null;
+}
+function rnTile(i, src, icon, label, n, onclick) {
+  const ja = LANG === 'ja';
+  const ph = src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="rn-emo">${icon || ''}</span>`;
+  return `<button class="rn-tile" style="animation-delay:${i*0.03}s" onclick="${onclick}"><span class="rn-ph">${ph}</span><span class="rn-cap"><span class="rn-nm">${icon ? icon + ' ' : ''}${label}</span><span class="rn-ct">${n}${ja ? '品' : ' items'}</span></span></button>`;
 }
 function rnHome(top) {
   const ja = LANG === 'ja';
-  const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => {
-    const n = getAllItems(g).length;
-    const src = rnPick(g);
-    const ph = src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="rn-emo">${g.icon || ''}</span>`;
-    return `<button class="rn-tile" style="animation-delay:${i*0.03}s" onclick="selectGenre('${g.id}')"><span class="rn-ph">${ph}</span><span class="rn-cap"><span class="rn-nm">${g.icon || ''} ${omLabel(g)}</span><span class="rn-ct">${n}${ja ? '品' : ' items'}</span></span></button>`;
-  }).join('');
+  const tiles = MENU.filter(g => g.type !== 'top').map((g, i) => rnTile(i, rnPickFrom(getAllItems(g)), g.icon, omLabel(g), getAllItems(g).length, `selectGenre('${g.id}')`)).join('');
   const chips = top.subs.filter(s => s.id !== 'top-welcome').map(s => `<button class="rn-chip" onclick="selectSub('top','${s.id}',event)">${omLabel(s)}</button>`).join('');
   const mq = `<p class="rn-mq">${ja ? '下記QRコードより携帯でも同じメニューをご覧いただけます。' : I18N.ui.welcome2}<img src="${IMAGES['qr_code']}" alt="QR"></p>`;
   return `<div class="rn-tiles" id="rn-tiles">${tiles}</div><div class="rn-chips">${chips}</div>${mq}`;
 }
 function selectGenre(id) {
-  if (id !== 'top') rnPush();
   currentGenreId = id;
   const genre = getGenre(id);
-  currentSubId = genre.subs ? genre.subs[0].id : null;
+  currentSubId = rnMulti(genre) ? null : (genre.subs ? genre.subs[0].id : null);
   renderGenreList();
   renderContent();
+  rnGo();
+  document.getElementById('drink-grid').scrollTop = 0;
 }
 
 function selectSub(genreId, subId, e) {
   if (e) e.stopPropagation();
-  if (!(genreId === 'top' && subId === 'top-welcome')) rnPush();
   currentGenreId = genreId;
   currentSubId = subId;
   renderGenreList();
   renderContent();
+  rnGo();
+  document.getElementById('drink-grid').scrollTop = 0;
 }
 
 function renderContent() {
   const genre = getGenre(currentGenreId);
   document.body.classList.toggle('rn-at-home', genre.type === 'top' && currentSubId === 'top-welcome');
+  if (rnMulti(genre) && !currentSubId) { document.getElementById('genre-title').textContent = genre.nameEn; document.getElementById('genre-desc').textContent = (LANG === 'ja') ? genre.desc : (I18N.genreDesc[genre.id] || genre.desc); const gg = document.getElementById('drink-grid'); gg.classList.add('top-grid','top-wide','rn-wide'); gg.innerHTML = `<div class="rn-home"><div class="rn-tiles">${genre.subs.map((sb, i) => rnTile(i, rnPickFrom(sb.items), '', omLabel(sb), sb.items.length, `selectSub('${genre.id}','${sb.id}',null)`)).join('')}</div></div>`; return; }
 
   // Special top page
   if (genre.type === 'top') {
